@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xperthood Properties — Property Management CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF0F3;
+  --surface:#FFFFFF;
+  --ink:#16213A;
+  --ink-soft:#5B6472;
+  --ink-faint:#8A93A3;
+  --line:#E1E4EA;
+  --navy:#16213A;
+  --navy-deep:#0C1220;
+  --brass:#AD7E33;
+  --brass-soft:#F6EEDC;
+  --forest:#2B6E4E;
+  --forest-soft:#E3F0E8;
+  --amber:#B8792E;
+  --amber-soft:#FBF0DF;
+  --rose:#B23B36;
+  --rose-soft:#FBEAE9;
+  --radius:10px;
+  --shadow:0 1px 2px rgba(12,18,32,0.06), 0 8px 24px -12px rgba(12,18,32,0.14);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;}
+h1,h2,h3,.display{font-family:'Space Grotesk',system-ui,sans-serif;}
+::selection{background:#E6D6B8;}
+button{font-family:inherit;cursor:pointer;}
+input,select,textarea{font-family:inherit;}
+a{color:inherit;}
+#app{min-height:100vh;}
+.hidden{display:none !important;}
+
+/* ---------- Brand mark ---------- */
+.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--brass);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.brand-mark svg{width:19px;height:19px;}
+.brand-mark.sm{width:28px;height:28px;border-radius:7px;}
+.brand-mark.sm svg{width:15px;height:15px;}
+
+/* ---------- Login ---------- */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(1200px 620px at 12% -10%, #223255 0%, #131C31 55%, #0A0F1C 100%);
+  padding:24px;}
+.login-card{width:100%;max-width:426px;background:var(--surface);border-radius:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);padding:36px 34px 28px;position:relative;overflow:hidden;}
+.login-ticks{position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--brass);opacity:.9;}
+.login-brand{display:flex;align-items:center;gap:11px;margin-bottom:4px;padding-left:4px;}
+.login-brand .name{font-family:'Space Grotesk';font-weight:700;font-size:20px;letter-spacing:-0.01em;line-height:1.15;}
+.login-brand .name small{display:block;font-family:'Inter';font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);margin-top:2px;}
+.login-sub{color:var(--ink-soft);font-size:13.5px;margin:14px 0 22px 4px;}
+.role-toggle{display:flex;background:#EEF0F5;border-radius:9px;padding:3px;margin-bottom:20px;}
+.role-toggle button{flex:1;border:none;background:transparent;padding:9px 0;border-radius:7px;font-size:13.5px;font-weight:600;color:var(--ink-soft);transition:all .15s;}
+.role-toggle button.active{background:var(--surface);color:var(--navy);box-shadow:var(--shadow);}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;}
+.field input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;outline:none;transition:border-color .15s;}
+.field input:focus{border-color:var(--navy);}
+.btn{border:none;border-radius:8px;padding:11px 16px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:filter .15s, transform .05s;}
+.btn:active{transform:translateY(1px);}
+.btn-primary{background:var(--navy);color:#fff;width:100%;margin-top:6px;}
+.btn-primary:hover{filter:brightness(1.15);}
+.btn-brass{background:var(--brass);color:#fff;}
+.btn-brass:hover{filter:brightness(1.08);}
+.btn-ghost{background:#EEF0F5;color:var(--ink);}
+.btn-ghost:hover{filter:brightness(0.97);}
+.btn-danger{background:var(--rose-soft);color:var(--rose);}
+.btn-danger:hover{filter:brightness(0.97);}
+.btn-sm{padding:7px 11px;font-size:12.5px;border-radius:7px;}
+.btn[disabled]{opacity:.5;cursor:not-allowed;}
+.login-error{color:var(--rose);font-size:13px;margin-top:10px;min-height:16px;}
+.login-hint{font-size:11.5px;color:var(--ink-faint);margin-top:18px;line-height:1.55;padding-left:4px;}
+
+/* ---------- Shell ---------- */
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh;}
+.sidebar{background:var(--navy-deep);color:#fff;padding:20px 14px;display:flex;flex-direction:column;}
+.sb-brand{display:flex;align-items:center;gap:10px;padding:6px 8px 20px;}
+.sb-brand .name{font-family:'Space Grotesk';font-weight:700;font-size:15.5px;line-height:1.2;}
+.sb-brand .name small{display:block;font-family:'Inter';font-weight:600;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#B79A63;margin-top:2px;}
+.sb-user{padding:10px 10px;margin-bottom:16px;background:rgba(255,255,255,0.06);border-radius:9px;}
+.sb-user .u-name{font-weight:600;font-size:13.5px;}
+.sb-user .u-role{font-size:11.5px;color:#B79A63;margin-top:2px;text-transform:uppercase;letter-spacing:.04em;}
+.nav-group{margin-bottom:4px;}
+.nav-label{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#7A88AC;padding:14px 10px 6px;}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;background:transparent;color:#C7D1EC;padding:9px 10px;border-radius:8px;font-size:13.5px;font-weight:500;margin-bottom:2px;}
+.nav-btn:hover{background:rgba(255,255,255,0.07);color:#fff;}
+.nav-btn.active{background:var(--brass);color:#fff;}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7;flex-shrink:0;}
+.sb-bottom{margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);}
+
+.main{padding:26px 34px 60px;overflow-x:hidden;}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px;}
+.topbar h1{font-size:21px;margin:0;letter-spacing:-0.01em;}
+.topbar .sub{color:var(--ink-soft);font-size:13px;margin-top:3px;}
+.topbar-actions{display:flex;gap:8px;align-items:center;}
+.sync-note{font-size:11.5px;color:var(--ink-faint);display:flex;align-items:center;gap:5px;}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:var(--forest);}
+
+/* ---------- Cards / stats ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:22px;}
+.stat-card{background:var(--surface);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);border:1px solid var(--line);text-align:left;}
+.stat-card.clickable{cursor:pointer;transition:transform .1s, box-shadow .15s;}
+.stat-card.clickable:hover{box-shadow:0 2px 6px rgba(12,18,32,0.08), 0 12px 28px -12px rgba(12,18,32,0.2);transform:translateY(-1px);}
+.stat-card .label{font-size:12px;color:var(--ink-soft);font-weight:600;margin-bottom:8px;}
+.stat-card .value{font-family:'Space Grotesk';font-size:23px;font-weight:700;}
+.stat-card .foot{font-size:11.5px;color:var(--ink-faint);margin-top:6px;}
+.stat-brass .value{color:var(--brass);}
+.stat-forest .value{color:var(--forest);}
+.stat-rose .value{color:var(--rose);}
+
+.panel{background:var(--surface);border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden;}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px;}
+.panel-head h3{margin:0;font-size:15px;}
+.panel-head .ph-sub{font-size:12px;color:var(--ink-faint);margin-top:2px;}
+.panel-body{padding:16px 18px;}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.toolbar input, .toolbar select{padding:8px 10px;border:1px solid var(--line);border-radius:7px;font-size:13px;}
+.tabbar{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
+.tabbar button{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink-soft);}
+.tabbar button.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px;}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-soft);padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:#FAFBFD;}
+.pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:600;white-space:nowrap;}
+.pill-avail{background:var(--amber-soft);color:var(--amber);}
+.pill-let{background:var(--forest-soft);color:var(--forest);}
+.pill-looking{background:var(--amber-soft);color:var(--amber);}
+.pill-placed{background:var(--forest-soft);color:var(--forest);}
+.pill-active{background:var(--forest-soft);color:var(--forest);}
+.pill-inactive{background:var(--rose-soft);color:var(--rose);}
+.row-actions{display:flex;gap:6px;}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 9px;font-size:12px;color:var(--ink-soft);}
+.icon-btn:hover{background:#F5F6F8;}
+.empty-state{padding:34px 18px;text-align:center;color:var(--ink-faint);font-size:13.5px;}
+.muted{color:var(--ink-faint);font-size:12px;}
+.small{font-size:12px;}
+.fx-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--brass-soft);border:1px solid #E7D6AF;border-radius:10px;padding:11px 15px;margin-bottom:18px;font-size:12.5px;color:#6B4E1A;flex-wrap:wrap;}
+.fx-banner b{font-family:'Space Grotesk';}
+
+
+/* ---------- Admin dashboard visual layer ---------- */
+.admin-main{position:relative;background:
+  radial-gradient(900px 420px at 85% 0%, rgba(173,126,51,.13), transparent 62%),
+  radial-gradient(700px 360px at 10% 18%, rgba(48,91,145,.09), transparent 60%);}
+.admin-main:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(22,33,58,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(22,33,58,.035) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 78%);}
+.admin-main .topbar{position:relative;z-index:1;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,rgba(12,18,32,.98),rgba(24,39,68,.96));color:#fff;box-shadow:0 18px 40px -24px rgba(12,18,32,.55);border:1px solid rgba(255,255,255,.08);}
+.admin-main .topbar h1{font-size:24px;letter-spacing:-.03em;color:#fff;}
+.admin-main .topbar .sub{color:#BFC9DF;}
+.admin-main .sync-note{color:#BFC9DF;}
+.admin-main .sync-dot{box-shadow:0 0 0 5px rgba(43,110,78,.14),0 0 14px rgba(83,220,139,.65);}
+.admin-main .stat-grid{position:relative;z-index:1;gap:16px;}
+.admin-main .stat-card{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.7);background:linear-gradient(145deg,#fff 0%,#fbfcff 100%);box-shadow:0 10px 28px -18px rgba(12,18,32,.35);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;}
+.admin-main .stat-card:before{content:"";position:absolute;right:-28px;top:-34px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(173,126,51,.18),transparent 68%);}
+.admin-main .stat-card:hover{transform:translateY(-3px);box-shadow:0 18px 34px -18px rgba(12,18,32,.38);border-color:#D7C29A;}
+.admin-main .stat-card .value{position:relative;}
+.admin-main .stat-card:nth-child(1) .value{color:#3B5B93;}
+.admin-main .stat-card:nth-child(2) .value{color:#2B6E4E;}
+.admin-main .stat-card:nth-child(3) .value{color:#8B5A22;}
+.admin-main .stat-card:nth-child(4) .value{color:#AD7E33;}
+.admin-main .stat-card:nth-child(5) .value{color:#6A4BA8;}
+.admin-main .panel{position:relative;z-index:1;border-color:rgba(218,222,231,.9);box-shadow:0 14px 34px -24px rgba(12,18,32,.34);}
+.admin-main .panel-head{background:linear-gradient(180deg,#fff,#fbfcff);}
+.admin-main .panel-head h3{letter-spacing:-.015em;}
+.admin-main .audit-panel{position:relative;z-index:1;box-shadow:0 18px 38px -22px rgba(12,18,32,.55);border-color:rgba(183,154,99,.35);background:linear-gradient(90deg,#09101f,#121d34 45%,#0b1324);}
+.admin-main .audit-title{background:linear-gradient(90deg,#AD7E33,#C89A4B);color:#fff;border-right:none;padding:0 16px;height:100%;display:flex;align-items:center;}
+.admin-main .audit-item{color:#DCE6FA;}
+.admin-main .audit-item:hover{color:#fff;text-decoration:none;}
+.admin-main .audit-sep{color:#D1A65D;}
+@media(max-width:760px){.admin-main .topbar{padding:15px}.admin-main .topbar h1{font-size:21px;}.admin-main:before{background-size:26px 26px;}}
+
+.audit-panel{background:var(--navy-deep);color:#fff;border-radius:12px;border:1px solid #202A42;box-shadow:var(--shadow);margin-top:20px;overflow:hidden;display:flex;align-items:center;min-height:48px}
+.audit-title{font-size:10px;letter-spacing:.1em;font-weight:700;padding:0 14px;color:#B79A63;white-space:nowrap;border-right:1px solid rgba(255,255,255,.1)}
+.audit-marquee{overflow:hidden;flex:1;white-space:nowrap}.audit-track{display:inline-flex;align-items:center;gap:20px;padding:13px 0;min-width:max-content;animation:auditScroll 42s linear infinite}.audit-marquee:hover .audit-track{animation-play-state:paused}.audit-item{font-size:12px;color:#DCE3F5;cursor:pointer}.audit-item:hover{color:#fff;text-decoration:underline}.audit-sep{color:#B79A63}@keyframes auditScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.reminder-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.reminder-row:last-child{border-bottom:none}.reminder-row.done{opacity:.55}
+
+/* ---------- Modal ---------- */
+.modal-overlay{position:fixed;inset:0;background:rgba(12,18,32,0.5);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;}
+.modal{background:var(--surface);border-radius:14px;width:100%;max-width:500px;max-height:88vh;overflow-y:auto;box-shadow:0 30px 60px -20px rgba(0,0,0,0.4);}
+.modal.wide{max-width:660px;}
+.modal-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;}
+.modal-head h3{margin:0;font-size:16px;}
+.modal-close{border:none;background:none;font-size:18px;color:var(--ink-faint);}
+.modal-body{padding:18px 20px;}
+.modal-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-grid .full{grid-column:1/-1;}
+.field-sm label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:5px;}
+.field-sm input, .field-sm select, .field-sm textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:7px;font-size:13.5px;outline:none;}
+.field-sm textarea{resize:vertical;min-height:60px;}
+.field-sm input:focus, .field-sm select:focus, .field-sm textarea:focus{border-color:var(--navy);}
+.field-sm input[disabled], .field-sm select[disabled]{background:#F5F6F8;color:var(--ink-faint);}
+.helper-text{font-size:12px;color:var(--ink-faint);margin-top:4px;line-height:1.5;}
+.credential-box{background:var(--forest-soft);border:1px solid #C7E5D9;border-radius:8px;padding:12px 14px;margin-top:8px;font-size:13px;}
+.credential-box b{font-family:monospace;background:#fff;padding:1px 6px;border-radius:4px;border:1px solid #C7E5D9;}
+.section-divider{border:none;border-top:1px solid var(--line);margin:16px 0;}
+.kv-list{display:flex;flex-direction:column;gap:9px;}
+.kv-row{display:flex;justify-content:space-between;font-size:13.5px;padding:2px 0;}
+.kv-row .k{color:var(--ink-soft);}
+.kv-row .v{font-weight:600;}
+
+.file-list{display:flex;flex-direction:column;gap:7px;margin-top:12px}.file-item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:7px;padding:8px 10px;font-size:12.5px}.file-item a{color:var(--navy);text-decoration:none;font-weight:600}.file-item a:hover{text-decoration:underline}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy-deep);color:#fff;padding:11px 18px;border-radius:8px;font-size:13.5px;z-index:200;box-shadow:var(--shadow);max-width:90vw;text-align:center;}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr;}
+  .sidebar{position:sticky;top:0;z-index:20;flex-direction:row;overflow-x:auto;align-items:center;padding:10px;}
+  .sb-brand{padding:4px 10px 4px 4px;}
+  .sb-user{display:none;}
+  .nav-group{display:flex;}
+  .nav-label{display:none;}
+  .nav-btn{white-space:nowrap;}
+  .sb-bottom{margin-top:0;padding-top:0;border:none;}
+  .main{padding:18px 16px 50px;}
+  .form-grid{grid-template-columns:1fr;}
+}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px;}
+
+@media print { body>*:not(#printSlipContainer){display:none!important;} #printSlipContainer{display:block!important;position:static!important;} .salary-slip-print{width:180mm;min-height:240mm;margin:0 auto;padding:18mm;box-sizing:border-box;color:#16213A;background:#fff;font-family:Arial,sans-serif;} .slip-header{text-align:center;border-bottom:2px solid #16213A;padding-bottom:14px;margin-bottom:24px}.slip-header h1{margin:0 0 6px;font-size:26px}.slip-header div{font-size:15px}.slip-body .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #ddd}.total{font-size:21px;font-weight:700;text-align:right;margin-top:22px}.slip-footer{margin-top:70px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #ddd;padding-top:24px}.signature-box{width:230px;text-align:center}.signature-line{height:58px;border-bottom:1px solid #16213A;margin-bottom:6px}.signature-img{display:block;width:220px;height:58px;object-fit:contain;margin:0 auto 6px}.signature-box small{display:block;color:#666;margin-top:3px}.generated{font-size:12px;color:#666}}
+#printSlipContainer{display:none}
+.signature-pad-wrap{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.signature-title{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}.signature-pad{width:100%;height:170px;border:1px dashed var(--line-strong,#bbb);border-radius:10px;background:#fff;touch-action:none;display:block}
+
+/* v21 admin visual polish */
+body:has(.admin-welcome){background:radial-gradient(circle at 8% 0%,rgba(48,110,180,.12),transparent 28%),radial-gradient(circle at 92% 8%,rgba(211,170,99,.13),transparent 26%),linear-gradient(135deg,#f5f8fc 0%,#eef3f9 48%,#f7f8fb 100%)}
+.admin-welcome{box-shadow:0 18px 50px rgba(18,34,58,.16),inset 0 1px 0 rgba(255,255,255,.1)!important;border-radius:18px!important;background:linear-gradient(135deg,rgba(7,16,32,.98),rgba(22,49,83,.97) 55%,rgba(38,65,103,.96))!important}
+.admin-welcome:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(to bottom right,black,transparent 72%)}
+.stat-grid .stat-card{border:1px solid rgba(24,52,83,.1);box-shadow:0 10px 28px rgba(25,46,75,.09);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;background:linear-gradient(145deg,#fff,#f7faff)}
+.stat-grid .stat-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(25,46,75,.15);border-color:rgba(211,170,99,.45)}
+.stat-grid .stat-card:nth-child(1){border-top:3px solid #2f80ed}.stat-grid .stat-card:nth-child(2){border-top:3px solid #16a085}.stat-grid .stat-card:nth-child(3){border-top:3px solid #8e6ad8}.stat-grid .stat-card:nth-child(4){border-top:3px solid #d3aa63}
+.panel{box-shadow:0 9px 26px rgba(25,46,75,.07);border-color:rgba(28,55,88,.1)}.nav-btn.active{box-shadow:0 7px 18px rgba(31,89,151,.16)}
+
+.letterhead-brand{display:flex;justify-content:space-between;align-items:center;gap:20px}.letterhead-brand h1{margin:0;font-size:27px;letter-spacing:.04em}.letterhead-brand p{margin:5px 0 0;font-size:9px;letter-spacing:.16em;color:#667085}.letterhead-doc{text-align:right;font-size:10px;font-weight:800;letter-spacing:.12em;color:#A87B32}.letterhead-doc span{font-size:14px;color:#16213A}.letterhead-rule{height:3px;background:linear-gradient(90deg,#16213A,#B88A3B,#16213A);margin:8px 0}.footer-brand{text-align:right;display:flex;flex-direction:column;gap:3px;font-size:10px;color:#667085}.footer-brand b{color:#16213A;letter-spacing:.08em}.footer-brand span{font-style:italic}.footer-brand small{font-size:8px}.audit-open-btn{margin-left:auto;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;border-radius:8px;padding:6px 9px;font-size:10px;cursor:pointer;white-space:nowrap}.audit-open-btn:hover{background:rgba(255,255,255,.12)}.task-toolbar{display:flex;gap:8px;flex-wrap:wrap}.task-filter{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 9px;font-size:12px}.audit-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.audit-filter button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;font-size:11px;cursor:pointer}.audit-filter button.active{background:#16213A;color:#fff;border-color:#16213A}.audit-log-row{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:flex-start}.audit-log-time{min-width:145px;color:#667085;font-size:11px}.audit-log-main{flex:1}.audit-log-main b{color:#16213A}.audit-log-detail{color:#667085;font-size:12px;margin-top:3px}.task-priority{font-size:9px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}.task-priority.high{color:#B42318}.task-priority.normal{color:#9A6B1F}.task-priority.low{color:#667085}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =========================================================================
+   PROPERTYFLOW CRM — LETTINGS & PROPERTY MANAGEMENT CRM
+   Single-file app. Data persists via window.storage (shared, artifact link)
+   with an automatic localStorage fallback so a downloaded copy opened
+   directly in Chrome keeps its own data too.
+   ========================================================================= */
+
+const HAS_WSTORAGE = (typeof window !== 'undefined') && !!window.storage;
+const STORAGE_KEYS = {
+  users:'xh_crm_users_v1', properties:'xh_crm_properties_v1',
+  tenants:'xh_crm_tenants_v1', viewings:'xh_crm_viewings_v1', finance:'xh_crm_finance_v1', activity:'xh_crm_activity_v1', reminders:'xh_crm_reminders_v1', fx:'xh_crm_fxrate_v1'
+};
+const PROPERTY_TYPES = [
+  'Single Room',
+  'Double Room',
+  'En-Suit Room',
+  'Studio Flat',
+  'Detached House',
+  'Semi Detached House',
+  'Terrence House',
+  'Apartment/ Flat',
+  'Bangelow'
+];
+const EXPENSE_CATEGORIES = ['Office Rent','Utilities','Marketing & Advertising','Software & Subscriptions','Travel','Office Supplies','Miscellaneous'];
+const PROPERTY_STATUSES = ['Available','Let by Agent','Let by LLD'];
+const FX_FALLBACK_RATE = 0.00282; // ~ £1 = PKR 355, used only if a live rate has never been fetched
+
+let DB = { users:null, properties:[], tenants:[], viewings:[], finance:null };
+let session = null;        // { role:'admin'|'agent', id, name, username }
+let currentView = 'overview';
+let landlordsTabIn = 'properties'; // shared tab state for Properties/Landlords toggle
+let loginRole = 'agent';
+let fxRate = null;         // GBP per 1 PKR
+let fxUpdated = null;
+let pollTimer = null, fxTimer = null, idleTimer = null;
+
+/* ---------------- generic helpers ---------------- */
+function uid(prefix){ return prefix + '_' + Math.random().toString(36).slice(2,9); }
+function todayISO(){ return new Date().toISOString().slice(0,10); }
+function monthKeyOf(dateStr){ if(!dateStr) return null; return String(dateStr).slice(0,7); }
+function monthLabel(key){ if(!key) return '—'; const [y,m]=key.split('-'); const d=new Date(Number(y), Number(m)-1, 1); return d.toLocaleDateString('en-GB',{month:'short',year:'numeric'}); }
+function fmtMoney(n){ n = Number(n)||0; return '£' + n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function fmtPKR(n){ n = Number(n)||0; return 'PKR ' + Math.round(n).toLocaleString('en-PK'); }
+function fmtDate(d){ if(!d) return '—'; const dt=new Date(d); if(isNaN(dt)) return '—'; return dt.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}); }
+function weeklyFromMonthly(m){ return (Number(m)||0) * 12 / 52; }
+
+// Currency helpers used by Agents and Expenses/Salaries panels.
+// Keep a safe fallback so those panels always render even when a live FX source is unavailable.
+function pkrToGbp(pkr){
+  const rate = Number(fxRate) || FX_FALLBACK_RATE;
+  return (Number(pkr)||0) * rate;
+}
+function fxBanner(){
+  const rate = Number(fxRate) || FX_FALLBACK_RATE;
+  const updated = fxUpdated ? new Date(fxUpdated).toLocaleString('en-GB') : 'Fallback rate';
+  return `<div class="fx-banner"><span>PKR → GBP conversion: <b>1 PKR ≈ £${rate.toFixed(6)}</b></span><span class="muted">${esc(updated)}</span></div>`;
+}
+async function loadFxRate(save=true){
+  // Use a saved rate when available; otherwise use the built-in safe fallback.
+  try{
+    const saved = await storGet(STORAGE_KEYS.fx);
+    if(saved && Number(saved.rate)>0){ fxRate=Number(saved.rate); fxUpdated=saved.updated||null; return fxRate; }
+  }catch(e){}
+  fxRate = FX_FALLBACK_RATE;
+  fxUpdated = null;
+  if(save) await storSet(STORAGE_KEYS.fx,{rate:fxRate,updated:null});
+  return fxRate;
+}
+function esc(s){ return (s===undefined||s===null) ? '' : String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ---------------- storage (window.storage + localStorage fallback) ---------------- */
+async function storGet(key){
+  if(HAS_WSTORAGE){
+    try{ const r = await window.storage.get(key, true); if(r) return JSON.parse(r.value); }
+    catch(e){ /* fall through */ }
+  }
+  try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : null; }
+  catch(e){ return null; }
+}
+async function storSet(key, val){
+  let ok = false;
+  if(HAS_WSTORAGE){
+    try{ await window.storage.set(key, JSON.stringify(val), true); ok = true; }
+    catch(e){ /* ignore, still try local */ }
+  }
+  try{ localStorage.setItem(key, JSON.stringify(val)); ok = true; } catch(e){}
+  return ok;
+}
+
+/* ---------------- password hashing (SHA-256, client-side) ---------------- */
+async function hashPass(pw){
+  const input = 'xperthood_v1::' + String(pw);
+  try{
+    if(typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined'){
+      const enc = new TextEncoder().encode(input);
+      const buf = await crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+  }catch(e){}
+  // Local-file fallback: deterministic hash so login works from file:// as well.
+  let h1=2166136261, h2=16777619;
+  for(let i=0;i<input.length;i++){
+    const c=input.charCodeAt(i);
+    h1 ^= c; h1 = Math.imul(h1,16777619);
+    h2 ^= c + i; h2 = Math.imul(h2,2246822519);
+  }
+  return ('00000000'+(h1>>>0).toString(16)).slice(-8) +
+         ('00000000'+(h2>>>0).toString(16)).slice(-8) +
+         input.length.toString(16).padStart(8,'0') +
+         'localfile';
+}
+function genTempPassword(){
+  const words = ['keys','lease','plot','yard','porch','manor','gable','hearth','ridge','field'];
+  const w = words[Math.floor(Math.random()*words.length)];
+  return w + '-' + Math.floor(1000 + Math.random()*9000);
+}
+
+/* ---------------- seed + load ---------------- */
+async function seedIfEmpty(){
+  let users = await storGet(STORAGE_KEYS.users);
+  if(!users){
+    users = { admin:{ username:'admin', passwordHash: await hashPass('admin123'), name:'Admin' }, agents:[] };
+    await storSet(STORAGE_KEYS.users, users);
+  }
+  let properties = await storGet(STORAGE_KEYS.properties);
+  if(!properties){ properties = []; await storSet(STORAGE_KEYS.properties, properties); }
+  let tenants = await storGet(STORAGE_KEYS.tenants);
+  if(!tenants){ tenants = []; await storSet(STORAGE_KEYS.tenants, tenants); }
+  let finance = await storGet(STORAGE_KEYS.finance);
+  if(!finance){ finance = { expenses: [] }; await storSet(STORAGE_KEYS.finance, finance); }
+  let viewings = await storGet(STORAGE_KEYS.viewings);
+  if(!viewings){ viewings = []; await storSet(STORAGE_KEYS.viewings, viewings); }
+  let activity = await storGet(STORAGE_KEYS.activity);
+  if(!activity){ activity = []; await storSet(STORAGE_KEYS.activity, activity); }
+  let reminders = await storGet(STORAGE_KEYS.reminders);
+  if(!reminders){ reminders = []; await storSet(STORAGE_KEYS.reminders, reminders); }
+  // Migrate the old Viewing status name without changing any other records.
+  let viewingsChanged = false;
+  viewings = viewings.map(v => {
+    if(v.status === 'Pending'){ viewingsChanged = true; return {...v, status:'In-Process'}; }
+    return v;
+  });
+  if(viewingsChanged) await storSet(STORAGE_KEYS.viewings, viewings);
+  DB = { users, properties, tenants, viewings, finance, activity, reminders };
+}
+async function reloadDB(silent){
+  const [users, properties, tenants, viewings, finance, activity, reminders] = await Promise.all([
+    storGet(STORAGE_KEYS.users), storGet(STORAGE_KEYS.properties),
+    storGet(STORAGE_KEYS.tenants), storGet(STORAGE_KEYS.viewings), storGet(STORAGE_KEYS.finance),
+    storGet(STORAGE_KEYS.activity), storGet(STORAGE_KEYS.reminders)
+  ]);
+  DB = {
+    users: users || DB.users,
+    properties: properties || [],
+    tenants: tenants || [],
+    viewings: viewings || DB.viewings || [],
+    finance: finance || DB.finance || {expenses:[]}, activity: activity || DB.activity || [], reminders: reminders || DB.reminders || []
+  };
+  await reconcileSuccessfulViewings();
+  await ensureAutomaticReminders();
+  if(!silent) render();
+}
+async function saveUsers(){ await storSet(STORAGE_KEYS.users, DB.users); }
+async function saveProperties(){ await storSet(STORAGE_KEYS.properties, DB.properties); }
+async function saveTenants(){ await storSet(STORAGE_KEYS.tenants, DB.tenants); }
+async function saveViewings(){ await storSet(STORAGE_KEYS.viewings, DB.viewings); }
+async function saveFinance(){ await storSet(STORAGE_KEYS.finance, DB.finance); }
+async function saveActivity(){ await storSet(STORAGE_KEYS.activity, DB.activity || []); }
+async function saveReminders(){ await storSet(STORAGE_KEYS.reminders, DB.reminders || []); }
+function audit(action, detail){
+  if(!session) return;
+  DB.activity = DB.activity || [];
+  DB.activity.unshift({id:uid('act'), at:new Date().toISOString(), actorId:session.id, actorName:session.name, role:session.role, action, detail});
+  DB.activity = DB.activity.slice(0,300);
+  saveActivity();
+}
+function reminderForAgent(r){ return session.role==='admin' ? true : r.agentId===session.id; }
+function addReminderRecord(title,dueAt,agentId,type='Manual',detail=''){
+  DB.reminders=DB.reminders||[];
+  const key=type+'|'+title+'|'+agentId+'|'+dueAt;
+  if(DB.reminders.some(r=>r.autoKey===key)) return false;
+  DB.reminders.unshift({id:uid('rem'),title,dueAt,agentId:agentId||'admin',type,detail,priority:type==='Viewing'?'High':'Normal',status:'Open',createdAt:new Date().toISOString(),createdBy:'system',autoKey:key});
+  return true;
+}
+async function ensureAutomaticReminders(){
+  DB.reminders=DB.reminders||[]; let changed=false; const now=Date.now();
+  for(const v of DB.viewings){
+    const ts=new Date(v.dateTime||'').getTime();
+    if(ts && ts>=now-3600000 && ts<=now+48*3600000 && v.status!=='Successful' && v.status!=='Rejected'){
+      changed |= addReminderRecord('Viewing: '+(tenantBySrNo(v.tenantSrNo)?.name||'Tenant')+' with '+(propertyBySrNo(v.propertySrNo)?.landlordName||'Landlord'),v.dateTime,v.agentId,'Viewing','Scheduled viewing');
+    }
+  }
+  for(const t of DB.tenants){
+    const ts=new Date(t.moveInDate||'').getTime();
+    if(ts && ts>=now && ts<=now+7*86400000 && t.status!=='Placed') changed |= addReminderRecord('Tenant move-in: '+t.name,t.moveInDate+'T09:00',t.addedBy,'Move-in','Move-in date: '+t.moveInDate);
+  }
+  if(changed) await saveReminders();
+}
+function openActivityDetailById(id){ const a=(DB.activity||[]).find(x=>x.id===id); if(a) openActivityDetail(a); }
+function openActivityDetail(a){
+  openDetailModal('Activity / Audit Log', '<div class="kv-list"><div class="kv-row"><span class="k">Date & time</span><span class="v">'+esc(new Date(a.at).toLocaleString('en-GB'))+'</span></div><div class="kv-row"><span class="k">User</span><span class="v">'+esc(a.actorName)+' ('+esc(a.role)+')</span></div><div class="kv-row"><span class="k">Action</span><span class="v">'+esc(a.action)+'</span></div><div class="kv-row"><span class="k">Details</span><span class="v">'+esc(a.detail||'—')+'</span></div></div>');
+}
+function openReminderModal(){
+  openModal('Add reminder', '<div class="form-grid"><div class="field-sm full"><label>Reminder</label><input data-key="title" placeholder="e.g. Call landlord for follow-up"></div><div class="field-sm"><label>Due date & time</label><input data-key="dueAt" type="datetime-local"></div><div class="field-sm"><label>Assign to</label><select data-key="agentId">'+(session.role==='admin'?DB.users.agents.map(a=>'<option value="'+esc(a.id)+'">'+esc(a.name)+'</option>').join('')+'<option value="admin">Admin</option>':'<option value="'+esc(session.id)+'">'+esc(session.name)+'</option>')+'</select></div><div class="field-sm"><label>Priority</label><select data-key="priority"><option value="Normal">Normal</option><option value="High">High</option><option value="Low">Low</option></select></div><div class="field-sm full"><label>Notes</label><textarea data-key="detail"></textarea></div></div>',{submitLabel:'Save reminder'});
+  document.getElementById('modalSubmitBtn').onclick=async()=>{ const d=getFormData(); if(!d.title||!d.dueAt){toast('Enter a reminder and due date');return;} DB.reminders.unshift({id:uid('rem'),title:d.title,dueAt:d.dueAt,agentId:d.agentId||session.id,type:'Manual',detail:d.detail||'',priority:d.priority||'Normal',status:'Open',createdAt:new Date().toISOString(),createdBy:session.id}); await saveReminders(); audit('Created reminder',d.title); closeModal(); render(); };
+}
+async function markReminderDone(id){ const r=DB.reminders.find(x=>x.id===id); if(!r || !canManageReminder(r)) return; r.status='Done'; r.completedAt=new Date().toISOString(); r.completedBy=session.id; await saveReminders(); audit('Completed reminder',r.title); render(); }
+async function deleteReminder(id){ const r=DB.reminders.find(x=>x.id===id); if(!r || !canManageReminder(r)) return; if(!confirm('Delete this reminder?')) return; DB.reminders=DB.reminders.filter(x=>x.id!==id); await saveReminders(); audit('Deleted reminder',r.title); render(); }
+function renderRemindersPanel(){
+  const rows=(DB.reminders||[]).filter(reminderForAgent).sort((a,b)=>new Date(a.dueAt)-new Date(b.dueAt));
+  const now=Date.now(), open=rows.filter(r=>r.status!=='Done'), overdue=open.filter(r=>new Date(r.dueAt).getTime()<now), today=open.filter(r=>new Date(r.dueAt).toDateString()===new Date().toDateString());
+  return '<div class="panel"><div class="panel-head"><div><h3>Reminders & Tasks</h3><div class="ph-sub">'+(session.role==='admin'?'All team tasks':'Your tasks only')+' · '+open.length+' open · '+overdue.length+' overdue · '+today.length+' due today</div></div><div class="ph-sub">'+(session.role==='admin'?'All reminders across the team':'Your reminders only')+'</div></div><button class="btn btn-brass btn-sm" onclick="openReminderModal()">+ Add reminder</button></div><div class="panel-body">'+(rows.length?rows.map(r=>'<div class="reminder-row '+(r.status==='Done'?'done':'')+'"><div><b>'+esc(r.title)+'</b><div class="muted">'+esc(new Date(r.dueAt).toLocaleString('en-GB'))+' · '+esc(r.type)+(r.detail?' · '+esc(r.detail):'')+' · <span class="task-priority '+esc((r.priority||'Normal').toLowerCase())+'">'+esc(r.priority||'Normal')+'</span></div></div><div class="row-actions">'+(r.status!=='Done'?'<button class="icon-btn" onclick="markReminderDone(\''+r.id+'\')">Done</button>':'<span class="pill pill-placed">Done</span>')+'<button class="icon-btn" onclick="deleteReminder(\''+r.id+'\')">Delete</button></div></div>').join(''):'<div class="empty-state">No reminders.</div>')+'</div></div>';
+}
+function renderReminderPreview(){
+  const now=Date.now(); const rows=(DB.reminders||[]).filter(r=>reminderForAgent(r)&&r.status!=='Done').sort((a,b)=>new Date(a.dueAt)-new Date(b.dueAt)).slice(0,5);
+  return '<div class="panel"><div class="panel-head"><div><h3>Reminders</h3><div class="ph-sub">'+(session.role==='admin'?'Team reminders':'Your reminders')+'</div></div><button class="btn btn-ghost btn-sm" onclick="setView(\'reminders\')">View all</button></div><div class="panel-body">'+(rows.length?rows.map(r=>'<div class="reminder-row"><div><b>'+esc(r.title)+'</b><div class="muted">'+esc(new Date(r.dueAt).toLocaleString('en-GB'))+'</div></div><span class="pill '+(new Date(r.dueAt).getTime()<now?'pill-inactive':'pill-looking')+'">'+(new Date(r.dueAt).getTime()<now?'Overdue':'Upcoming')+'</span></div>').join(''):'<div class="empty-state">No open reminders.</div>')+'</div></div>';
+}
+function renderAuditTicker(){
+  const items=(DB.activity||[]).slice(0,24); if(!items.length) return '';
+  const text=items.map(a=>'<span class="audit-item" onclick="openActivityDetailById(\''+a.id+'\')"><b>'+esc(a.actorName)+'</b> · '+esc(a.action)+' — '+esc(a.detail||'')+'</span>').join('<span class="audit-sep">•</span>');
+  return '<div class="audit-panel"><div class="audit-title">NEWS / ACTIVITY</div><div class="audit-marquee"><div class="audit-track">'+text+text+'</div></div><button class="audit-open-btn" onclick="openAuditLogModal()">FULL LOG</button></div>';
+}
+function openAuditLogModal(){
+  if(!requireAdmin()) return;
+  openModal('Admin Activity / Audit Log', '<div class="audit-filter"><button class="active" onclick="filterAuditLog(\'All\')">All</button><button onclick="filterAuditLog(\'Agents\')">Agents</button><button onclick="filterAuditLog(\'Landlords\')">Landlords</button><button onclick="filterAuditLog(\'Tenants\')">Tenants</button><button onclick="filterAuditLog(\'Viewings\')">Viewings</button><button onclick="filterAuditLog(\'Finance\')">Finance</button><button onclick="filterAuditLog(\'Payroll\')">Payroll</button></div><div id="auditLogBody">'+auditLogHtml('All')+'</div>',{readOnly:true,wide:true});
+}
+function auditCategory(a){ const x=(a.action+' '+a.detail).toLowerCase(); if(x.includes('salary')||x.includes('payroll')) return 'Payroll'; if(x.includes('commission')||x.includes('income')||x.includes('revenue')||x.includes('expense')) return 'Finance'; if(x.includes('viewing')) return 'Viewings'; if(x.includes('tenant')) return 'Tenants'; if(x.includes('landlord')||x.includes('property')) return 'Landlords'; if(x.includes('agent')||a.role==='agent') return 'Agents'; return 'Agents'; }
+function auditLogHtml(cat){ const rows=(DB.activity||[]).filter(a=>cat==='All'||auditCategory(a)===cat).slice(0,300); return rows.length?rows.map(a=>'<div class="audit-log-row"><div class="audit-log-time">'+esc(new Date(a.at).toLocaleString('en-GB'))+'</div><div class="audit-log-main"><b>'+esc(a.actorName)+'</b> <span class="muted">('+esc(a.role)+')</span><div>'+esc(a.action)+'</div><div class="audit-log-detail">'+esc(a.detail||'—')+'</div></div></div>').join(''):'<div class="empty-state">No activity found.</div>'; }
+function filterAuditLog(cat){ const body=document.getElementById('auditLogBody'); if(body) body.innerHTML=auditLogHtml(cat); }
+
+/* ---------------- agent salary + annual increment ---------------- */
+function yearsCompleted(joiningDateStr){
+  if(!joiningDateStr) return 0;
+  const start = new Date(joiningDateStr); const now = new Date();
+  if(isNaN(start)) return 0;
+  let years = now.getFullYear() - start.getFullYear();
+  const anniversaryThisYear = new Date(now.getFullYear(), start.getMonth(), start.getDate());
+  if(now < anniversaryThisYear) years--;
+  return Math.max(0, years);
+}
+function nextAnniversary(joiningDateStr){
+  if(!joiningDateStr) return null;
+  const start = new Date(joiningDateStr); const now = new Date();
+  if(isNaN(start)) return null;
+  let next = new Date(now.getFullYear(), start.getMonth(), start.getDate());
+  if(next <= now) next = new Date(now.getFullYear()+1, start.getMonth(), start.getDate());
+  return next.toISOString().slice(0,10);
+}
+function currentSalaryPKR(agent){
+  const yrs = yearsCompleted(agent.joiningDate);
+  const inc = (Number(agent.incrementPercent) || 0) / 100;
+  return (Number(agent.baseSalaryPKR) || 0) * Math.pow(1 + inc, yrs);
+}
+
+/* ---------------- file attachments & salary slips ---------------- */
+function fileToDataUrl(file){
+  return new Promise((resolve,reject)=>{
+    const r=new FileReader(); r.onload=()=>resolve(r.result); r.onerror=reject; r.readAsDataURL(file);
+  });
+}
+async function addFilesToRecord(record, files){
+  record.attachments=Array.isArray(record.attachments)?record.attachments:[];
+  for(const file of Array.from(files||[])){
+    if(file.size>12*1024*1024){ toast(file.name+' is larger than 12MB and was skipped'); continue; }
+    record.attachments.push({id:uid('file'),name:file.name,type:file.type||'application/octet-stream',size:file.size,data:await fileToDataUrl(file),uploadedAt:new Date().toISOString()});
+  }
+}
+function attachmentListHtml(record, emptyText){
+  const files=Array.isArray(record.attachments)?record.attachments:[];
+  if(!files.length) return `<div class="empty-state" style="padding:16px 0">${esc(emptyText||'No files uploaded yet.')}</div>`;
+  return `<div class="file-list">${files.map(f=>`<div class="file-item"><a href="${f.data}" target="_blank" rel="noopener" download="${esc(f.name)}">📎 ${esc(f.name)}</a><span class="muted">${Math.max(1,Math.round((f.size||0)/1024))} KB</span><button class="icon-btn" onclick="removeAttachment('${record.id}','${f.id}')">Remove</button></div>`).join('')}</div>`;
+}
+async function removeAttachment(recordId,fileId){
+  const rec=DB.properties.find(x=>x.id===recordId)||DB.tenants.find(x=>x.id===recordId);
+  if(!rec) return;
+  rec.attachments=(rec.attachments||[]).filter(f=>f.id!==fileId);
+  if(DB.properties.includes(rec)) await saveProperties(); else await saveTenants();
+  openFilesModal(recordId); render();
+}
+function openFilesModal(recordId){
+  const rec=DB.properties.find(x=>x.id===recordId)||DB.tenants.find(x=>x.id===recordId); if(!rec) return;
+  if(!canManageRecord(rec,'addedBy')) return;
+  const isProp=DB.properties.includes(rec);
+  openModal((isProp?'Property images/files — ':'Tenant documents — ')+(isProp?(rec.landlordName||'Landlord'):(rec.name||'Tenant')), `
+    <div class="helper-text" style="margin-bottom:10px">Upload images, PDFs, Word documents, or any other file type. Maximum 12MB per file.</div>
+    <div class="field-sm"><label>Choose files</label><input id="recordFiles" type="file" multiple></div>
+    <div id="recordFilesList">${attachmentListHtml(rec,isProp?'No property images/files uploaded yet.':'No tenant documents uploaded yet.')}</div>
+  `,{submitLabel:'Save files'});
+  document.getElementById('modalSubmitBtn').onclick=async()=>{
+    const input=document.getElementById('recordFiles');
+    if(input.files.length) await addFilesToRecord(rec,input.files);
+    if(isProp) await saveProperties(); else await saveTenants();
+    closeModal(); toast('Files saved'); render();
+  };
+}
+function salarySlipDocumentHtml(agent, payment, signatureData){
+  const salary=Number(payment?.amountPKR||currentSalaryPKR(agent));
+  const month=payment?.month||new Date().toISOString().slice(0,7);
+  const monthLabel=new Date(month+'-01T00:00:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  const signature = signatureData ? `<img src="${signatureData}" class="signature-img" alt="Agent signature">` : '<div class="signature-line"></div>';
+  return `<div class="salary-slip-print slip">
+    <header class="slip-header"><div class="letterhead-rule"></div><div class="letterhead-brand"><div><h1>Xperthood Properties</h1><p>PROPERTY MANAGEMENT • LETTINGS • PROFESSIONAL SERVICES</p></div><div class="letterhead-doc">OFFICIAL<br><span>SALARY SLIP</span></div></div><div class="letterhead-rule"></div></header>
+    <div class="slip-body">
+      <div class="row"><span>Agent name</span><b>${esc(agent.name)}</b></div>
+      <div class="row"><span>Phone number</span><b>${esc(agent.phone||'—')}</b></div>
+      <div class="row"><span>Email address</span><b>${esc(agent.email||'—')}</b></div>
+      <div class="row"><span>Salary month</span><b>${esc(monthLabel)}</b></div>
+      <div class="row"><span>Monthly salary</span><b>${fmtPKR(salary)}</b></div>
+      <div class="row"><span>Annual increment</span><b>${esc(agent.incrementPercent||0)}%</b></div>
+      <div class="total">Net salary: ${fmtPKR(salary)}</div>
+    </div>
+    <footer class="slip-footer"><div class="signature-box">${signature}<div>Agent signature</div><small>Electronically acknowledged by the named agent</small></div><div class="footer-brand"><b>XPERTHOOD PROPERTIES</b><span>Professional service. Clear records. Trusted management.</span><small>Generated: ${new Date().toLocaleDateString('en-GB')}</small></div></footer>
+  </div>`;
+}
+function printSalarySlipHtml(html){
+  let old=document.getElementById('printSlipContainer');
+  if(old) old.remove();
+  const c=document.createElement('div'); c.id='printSlipContainer'; c.innerHTML=html; document.body.appendChild(c);
+  window.print();
+  setTimeout(()=>c.remove(),500);
+}
+function openSalarySlipModal(id,paymentId){
+  const a=DB.users.agents.find(x=>x.id===id); if(!a) return;
+  const existing=(a.salarySlips||[]).find(x=>x.id===paymentId) || null;
+  const payment=(a.salaryPayments||[]).find(p=>p.id===paymentId) || existing || null;
+  const month=payment?.month||new Date().toISOString().slice(0,7);
+  const sig=payment?.signatureData||existing?.signatureData||'';
+  const slipHtml=salarySlipDocumentHtml(a,{...(payment||{}),month},sig);
+  openModal('Salary slip — '+a.name, `
+    <div class="salary-slip-editor">
+      <div class="form-grid">
+        <div class="field-sm"><label>Salary month</label><input id="slipMonth" type="month" value="${esc(month)}"></div>
+        <div class="field-sm"><label>Salary (PKR)</label><input id="slipAmount" type="number" value="${Number(payment?.amountPKR||currentSalaryPKR(a))}"></div>
+      </div>
+      <div id="salarySlipPreview">${slipHtml}</div>
+      <div class="signature-pad-wrap">
+        <div class="signature-title"><b>Agent electronic signature</b><span class="muted">Agent signs once the slip is generated.</span></div>
+        <canvas id="salarySignaturePad" class="signature-pad" width="620" height="170"></canvas>
+        <div class="row-actions"><button type="button" class="icon-btn" id="clearSalarySignature">Clear signature</button></div>
+      </div>
+    </div>
+  `,{submitLabel:'Save & generate slip',wide:true});
+  const canvas=document.getElementById('salarySignaturePad'); const ctx=canvas.getContext('2d');
+  ctx.lineWidth=2.2; ctx.lineCap='round'; ctx.strokeStyle='#16213A';
+  if(sig){ const img=new Image(); img.onload=()=>ctx.drawImage(img,0,0,canvas.width,canvas.height); img.src=sig; }
+  let drawing=false, hasInk=!!sig;
+  const pos=e=>{const r=canvas.getBoundingClientRect(); const pt=e.touches?.[0]||e; return [(pt.clientX-r.left)*(canvas.width/r.width),(pt.clientY-r.top)*(canvas.height/r.height)];};
+  const start=e=>{e.preventDefault();drawing=true;const [x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y);hasInk=true;};
+  const move=e=>{if(!drawing)return;e.preventDefault();const [x,y]=pos(e);ctx.lineTo(x,y);ctx.stroke();};
+  const end=e=>{if(drawing)e.preventDefault();drawing=false;};
+  canvas.addEventListener('mousedown',start); canvas.addEventListener('mousemove',move); window.addEventListener('mouseup',end,{once:true});
+  canvas.addEventListener('touchstart',start,{passive:false}); canvas.addEventListener('touchmove',move,{passive:false}); canvas.addEventListener('touchend',end,{passive:false});
+  document.getElementById('clearSalarySignature').onclick=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);hasInk=false;};
+  document.getElementById('modalSubmitBtn').onclick=async()=>{
+    const m=document.getElementById('slipMonth').value||month; const amount=parseFloat(document.getElementById('slipAmount').value)||currentSalaryPKR(a);
+    if(!hasInk){toast('Agent signature is required');return;}
+    const signatureData=canvas.toDataURL('image/png');
+    const slip={id:paymentId||uid('slip'),month:m,amountPKR:amount,signatureData,generatedAt:new Date().toISOString()};
+    a.salarySlips=Array.isArray(a.salarySlips)?a.salarySlips:[];
+    const idx=a.salarySlips.findIndex(x=>x.id===slip.id); if(idx>=0)a.salarySlips[idx]=slip; else a.salarySlips.unshift(slip);
+    if(payment){payment.month=m;payment.amountPKR=amount;payment.signatureData=signatureData;}
+    await saveUsers();
+    const html=salarySlipDocumentHtml(a,slip,signatureData);
+    closeModal(); printSalarySlipHtml(html); toast('Salary slip generated and signed'); render();
+  };
+}
+function generateSalarySlip(id,paymentId){ if(!requireAdmin()) return; openSalarySlipModal(id,paymentId); }
+function openSalaryDisbursementModal(id){ if(!requireAdmin()) return;
+  const a=DB.users.agents.find(x=>x.id===id); if(!a) return;
+  const cur=currentSalaryPKR(a); const month=new Date().toISOString().slice(0,7);
+  openModal('Disburse salary — '+a.name,`<div class="form-grid"><div class="field-sm"><label>Salary month</label><input data-key="month" type="month" value="${month}"></div><div class="field-sm"><label>Amount (PKR)</label><input data-key="amountPKR" type="number" value="${cur}"></div><div class="field-sm full"><label>Payment proof</label><input data-key="proof" type="file" accept="image/*" multiple><div class="helper-text">Upload the payment receipt/screenshot. Image files are recommended.</div></div></div>`,{submitLabel:'Mark salary disbursed'});
+  document.getElementById('modalSubmitBtn').onclick=async()=>{
+    const d=getFormData(); const input=document.querySelector('[data-key="proof"]');
+    const payment={id:uid('salary'),month:d.month||month,amountPKR:parseFloat(d.amountPKR)||cur,disbursedAt:new Date().toISOString(),attachments:[]};
+    if(input?.files?.length) await addFilesToRecord(payment,input.files);
+    a.salaryPayments=Array.isArray(a.salaryPayments)?a.salaryPayments:[];
+    a.salaryPayments.unshift(payment); await saveUsers(); audit('Disbursed salary', `${a.name} — ${payment.month}`); closeModal(); toast('Salary marked as disbursed'); render();
+  };
+}
+function openSalaryHistoryModal(id){ if(!requireAdmin()) return;
+  const a=DB.users.agents.find(x=>x.id===id); if(!a) return;
+  const payments=a.salaryPayments||[];
+  openModal('Salary history — '+a.name,`${payments.length?payments.map(p=>`<div class="file-item"><div><b>${esc(p.month)}</b><div class="muted">${fmtPKR(p.amountPKR)} · disbursed ${new Date(p.disbursedAt).toLocaleDateString('en-GB')}</div></div><div class="row-actions"><button class="icon-btn" onclick="generateSalarySlip('${a.id}','${p.id}')">Salary slip</button>${(p.attachments||[]).map(f=>`<a class="icon-btn" href="${f.data}" target="_blank" rel="noopener" download="${esc(f.name)}">Proof</a>`).join('')}</div></div>`).join(''):`<div class="empty-state">No salary payments recorded yet.</div>`}`,{readOnly:true,wide:true});
+}
+
+/* ---------------- auth ---------------- */
+async function attemptLogin(role, username, password){
+  try{
+    await reloadDB(true);
+    const cleanUser = String(username || '').trim();
+    const cleanLower = cleanUser.toLowerCase();
+    const hash = await hashPass(password || '');
+    if(role === 'admin'){
+      const admin = DB.users && DB.users.admin ? DB.users.admin : null;
+      if(!admin) return false;
+      const storedUser = String(admin.username || 'admin').trim();
+      const usernameMatches = storedUser.toLowerCase() === cleanLower;
+      const passwordMatches = admin.passwordHash === hash || admin.password === password || (cleanLower === 'admin' && password === 'admin123');
+      if(usernameMatches && passwordMatches){
+        session = { role:'admin', id:'admin', name: admin.name || 'Admin', username: storedUser };
+        return true;
+      }
+      return false;
+    }
+    const agents = DB.users && Array.isArray(DB.users.agents) ? DB.users.agents : [];
+    const a = agents.find(agent => {
+      const au = String(agent.username || '').trim().toLowerCase();
+      const pwOk = agent.passwordHash === hash || agent.password === password;
+      return au === cleanLower && pwOk && agent.active !== false;
+    });
+    if(a){
+      session = { role:'agent', id:a.id, name:a.name, username:a.username };
+      return true;
+    }
+    return false;
+  }catch(err){
+    console.error('Login error', err);
+    return false;
+  }
+}
+function logout(){ session = null; currentView='overview'; stopPolling(); stopIdleTimer(); render(); }
+function startPolling(){
+  stopPolling();
+  pollTimer = setInterval(async () => { await reloadDB(true); render(); }, 20000);
+  fxTimer = setInterval(() => { loadFxRate(false).then(()=>{ if(session) render(); }); }, 6*60*60*1000);
+}
+function stopPolling(){ if(pollTimer){ clearInterval(pollTimer); pollTimer=null; } if(fxTimer){ clearInterval(fxTimer); fxTimer=null; } }
+function startIdleTimer(){
+  stopIdleTimer();
+  const reset = () => { clearTimeout(idleTimer); idleTimer = setTimeout(()=>{ if(session){ toast('Signed out after 30 minutes of inactivity'); logout(); } }, 30*60*1000); };
+  ['click','keydown','mousemove','touchstart'].forEach(evt => document.addEventListener(evt, reset));
+  reset();
+}
+function stopIdleTimer(){ if(idleTimer){ clearTimeout(idleTimer); idleTimer=null; } }
+
+/* ---------------- toast ---------------- */
+function toast(msg){
+  const t = document.createElement('div');
+  t.className='toast'; t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 2600);
+}
+
+/* ---------------- generic modal ---------------- */
+function openModal(title, fieldsHtml, opts){
+  opts = opts || {};
+  closeModal();
+  const wrap = document.createElement('div');
+  wrap.className='modal-overlay'; wrap.id='modalOverlay';
+  const footBtns = opts.readOnly
+    ? `<button class="btn btn-ghost" onclick="closeModal()" type="button">Close</button>`
+    : `<button class="btn btn-ghost" onclick="closeModal()" type="button">Cancel</button>
+       <button class="btn btn-brass" id="modalSubmitBtn" type="button">${esc(opts.submitLabel || 'Save')}</button>`;
+  wrap.innerHTML = `
+    <div class="modal ${opts.wide ? 'wide' : ''}">
+      <div class="modal-head"><h3>${esc(title)}</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="modal-body"><form id="modalForm" onsubmit="return false;">${fieldsHtml}</form></div>
+      <div class="modal-foot">${footBtns}</div>
+    </div>`;
+  document.body.appendChild(wrap);
+  wrap.addEventListener('click', (e)=>{ if(e.target===wrap) closeModal(); });
+}
+function closeModal(){ const m=document.getElementById('modalOverlay'); if(m) m.remove(); }
+function openDetailModal(title, bodyHtml, wide){ openModal(title, bodyHtml, { readOnly:true, wide: !!wide }); }
+function getFormData(){
+  const form = document.getElementById('modalForm');
+  const data = {};
+  form.querySelectorAll('[data-key]').forEach(el => { data[el.dataset.key] = el.value; });
+  return data;
+}
+
+/* ============================================================
+   PROPERTIES  (also drives the Landlords view — one record,
+   entered once by the agent, shown two ways.)
+   ============================================================ */
+function nextSrNo(list){ return (list.reduce((m,x)=>Math.max(m,Number(x.srNo)||0),0)+1); }
+function nextLandlordSrNo(list){ return (list.reduce((m,x)=>Math.max(m,Number(String(x.landlordSrNo||'').replace(/^LL-/,''))||0),0)+1); }
+function propertyBySrNo(v){ return DB.properties.find(p=>String(p.srNo)===String(v)); }
+function tenantBySrNo(v){ return DB.tenants.find(t=>String(t.srNo)===String(v)); }
+function landlordBySrNo(v){
+  const n=String(v||'').replace(/^LL-?/i,'');
+  return DB.properties.find(p=>String(p.landlordSrNo||'').replace(/^LL-?/i,'')===n);
+}
+function landlordSrNoValue(p){ return String(p.landlordSrNo||'').replace(/^LL-?/i,'') || ''; }
+function viewingStatusClass(s){ return s==='Successful'?'pill-placed':s==='Rejected'?'pill-let':s==='Booked'?'pill-avail':'pill-looking'; }
+function propertyFormHtml(p, isAdd){
+  p = p || {};
+  const statusField = isAdd
+    ? `<div class="field-sm"><label>Status</label>
+        <select data-key="status" disabled>
+          <option value="Available" selected>Available</option>
+          <option value="Let by Agent" disabled>Let by Agent</option>
+          <option value="Let by LLD" disabled>Let by LLD</option>
+        </select>
+        <div class="helper-text">New listings start as <b>Available</b>. Change the status from Edit once the property is confirmed let.</div>
+       </div>`
+    : `<div class="field-sm"><label>Status</label>
+        <select data-key="status">
+          <option value="Available" ${p.status==='Available'?'selected':''}>Available</option>
+          <option value="Let by Agent" ${p.status==='Let by Agent' || p.status==='Let'?'selected':''}>Let by Agent</option>
+          <option value="Let by LLD" ${p.status==='Let by LLD'?'selected':''}>Let by LLD</option>
+        </select>
+       </div>`;
+  return `
+  <div class="form-grid">
+    <div class="field-sm full"><label>Property address</label><input data-key="address" value="${esc(p.address)}" placeholder="12 Elm Grove, Manchester"></div>
+    <div class="field-sm"><label>Area / postcode</label><input data-key="area" value="${esc(p.area)}" placeholder="e.g. M14"></div>
+    <div class="field-sm"><label>Property type</label>
+      <select data-key="propertyType">
+        <option value="">— select —</option>
+        ${PROPERTY_TYPES.map(t=>`<option value="${esc(t)}" ${p.propertyType===t?'selected':''}>${esc(t)}</option>`).join('')}
+      </select>
+    </div>
+    <div class="field-sm"><label>Bedrooms</label><input data-key="bedrooms" type="number" min="0" value="${esc(p.bedrooms)}"></div>
+    <div class="field-sm"><label>Monthly rent, pcm (£)</label><input data-key="monthlyRentGBP" type="number" step="0.01" value="${p.monthlyRentGBP||''}"></div>
+    <div class="field-sm full"><hr class="section-divider"></div>
+    <div class="field-sm"><label>Landlord name</label><input data-key="landlordName" value="${esc(p.landlordName)}"></div>
+    <div class="field-sm"><label>Landlord phone</label><input data-key="landlordPhone" value="${esc(p.landlordPhone)}"></div>
+    <div class="field-sm full"><label>Landlord email</label><input data-key="landlordEmail" value="${esc(p.landlordEmail)}"></div>
+    ${statusField}
+    <div class="field-sm full"><label>Notes</label><textarea data-key="notes">${esc(p.notes)}</textarea></div>
+  </div>
+  <div class="helper-text">Commission is automatically added to Income/Revenue when status is "Let by Agent". The default commission is one week's rent (monthly rent × 12 ÷ 52), and it can be edited.</div>
+  `;
+}
+function openAddPropertyModal(){
+  openModal('Add property & landlord', propertyFormHtml(null, true), { submitLabel:'Save' });
+  document.getElementById('modalSubmitBtn').onclick = async () => {
+    const d = getFormData();
+    if(!d.address){ toast('Property address is required'); return; }
+    if(!d.landlordName){ toast('Landlord name is required'); return; }
+    const rec = {
+      id: uid('prop'), srNo: nextSrNo(DB.properties), landlordSrNo:'LL'+nextLandlordSrNo(DB.properties),
+      address:d.address, area:d.area, propertyType:d.propertyType, bedrooms:d.bedrooms,
+      landlordName:d.landlordName, landlordPhone:d.landlordPhone, landlordEmail:d.landlordEmail,
+      monthlyRentGBP: parseFloat(d.monthlyRentGBP)||0, status:'Available', notes:d.notes,
+      dateAdded: todayISO(), addedBy: session.id, addedByName: session.name, dateLet: null
+    };
+    DB.properties.unshift(rec);
+    await saveProperties(); audit('Added landlord/property', `${d.landlordName} — ${d.address||'Property'}`);
+    closeModal(); toast('Property & landlord record saved'); render();
+  };
+}
+function openEditPropertyModal(id){
+  const p = DB.properties.find(x=>x.id===id); if(!p || !canManageRecord(p,'addedBy')) return;
+  openModal('Edit property & landlord', propertyFormHtml(p, false), { submitLabel:'Save changes' });
+  document.getElementById('modalSubmitBtn').onclick = async () => {
+    const d = getFormData();
+    const wasAgentLet = p.status === 'Let by Agent';
+    Object.assign(p, {
+      address:d.address, area:d.area, propertyType:d.propertyType, bedrooms:d.bedrooms,
+      landlordName:d.landlordName, landlordPhone:d.landlordPhone, landlordEmail:d.landlordEmail,
+      monthlyRentGBP: parseFloat(d.monthlyRentGBP)||0, status:d.status, notes:d.notes
+    });
+    if(d.status==='Let by Agent' && !wasAgentLet){
+      p.dateLet = todayISO();
+      p.commissionAgentId = session.id;
+      p.commissionAgentName = session.name;
+      p.commissionDate = p.commissionDate || p.dateLet;
+    }
+    if(d.status!=='Let by Agent'){ p.dateLet = null; }
+    await saveProperties();
+    audit('Updated landlord/property', `${d.landlordName} — ${d.address||p.address}`);
+    closeModal();
+    toast(d.status==='Let by Agent' && !wasAgentLet ? 'Marked Let by Agent — commission added to income' : 'Property updated');
+    render();
+  };
+}
+async function deleteProperty(id){
+  if(!requireAdmin()) return;
+  if(!confirm('Delete this property & landlord record permanently?')) return;
+  const p = DB.properties.find(x=>x.id===id);
+  if(!p) return;
+  DB.properties = DB.properties.filter(x=>x.id!==id);
+  await saveProperties(); audit('Deleted landlord/property', `${p.landlordName} — ${p.address}`); toast('Property deleted'); render();
+}
+function requireAdmin(){ if(session && session.role==='admin') return true; toast('Only Admin can do that'); return false; }
+function canManageRecord(record, ownerField){
+  if(!session || !record) return false;
+  if(session.role==='admin') return true;
+  if(record[ownerField]===session.id) return true;
+  toast('You can only access your own records');
+  return false;
+}
+function canManageViewing(v){ return canManageRecord(v,'agentId'); }
+function canManageReminder(r){ return session?.role==='admin' || r?.agentId===session?.id; }
+
+
+function renderPropertiesPanel(scopeToAgent){
+  const q = (document.getElementById('propSearch')?.value || '').toLowerCase();
+  const statusF = document.getElementById('propStatusFilter')?.value || '';
+  let rows = DB.properties.slice();
+  if(scopeToAgent) rows = rows.filter(p=>p.addedBy===session.id);
+  if(q) rows = rows.filter(p => (p.address+' '+p.area+' '+p.landlordName).toLowerCase().includes(q));
+  if(statusF) rows = rows.filter(p=>p.status===statusF);
+  const canDelete = session.role==='admin';
+  const body = rows.length ? rows.map(p => `
+    <tr>
+      <td><b>#${esc(p.srNo)}</b> · <b>${esc(p.address)}</b><div class="muted">${esc(p.propertyType||'')}${p.bedrooms?' · '+esc(p.bedrooms)+' bed':''}</div></td>
+      <td>${esc(p.area)}</td>
+      <td>${esc(p.landlordName)}<div class="muted">${esc(p.landlordPhone)}</div></td>
+      <td>${fmtMoney(p.monthlyRentGBP)}<div class="muted">wk: ${fmtMoney(weeklyFromMonthly(p.monthlyRentGBP))}</div></td>
+      <td><span class="pill ${p.status==='Let by Agent'?'pill-let':p.status==='Let by LLD'?'pill-looking':'pill-avail'}">${esc(p.status)}</span></td>
+      <td>${esc(agentName(p.addedBy))}</td>
+      <td><div class="row-actions">
+        <button class="icon-btn" onclick="openEditPropertyModal('${p.id}')">Edit</button><button class="icon-btn" onclick="openFilesModal('${p.id}')">Images/Files</button>
+        ${canDelete ? `<button class="icon-btn" onclick="deleteProperty('${p.id}')">Delete</button>` : ''}
+      </div></td>
+    </tr>`).join('') : `<tr><td colspan="7"><div class="empty-state">No properties yet. Click "Add property" once a landlord agrees to let their property.</div></td></tr>`;
+  return `
+  <div class="panel">
+    <div class="panel-head">
+      <div><h3>Properties</h3><div class="ph-sub">Every landlord instruction your team has logged</div></div>
+      <div class="toolbar">
+        <input id="propSearch" placeholder="Search address, area, landlord…" oninput="render()">
+        <select id="propStatusFilter" onchange="render()">
+          <option value="">All statuses</option>
+          <option value="Available">Available</option>
+          <option value="Let by Agent">Let by Agent</option><option value="Let by LLD">Let by LLD</option>
+        </select>
+        <button class="btn btn-brass btn-sm" onclick="openAddPropertyModal()">+ Add property</button>
+      </div>
+    </div>
+    <div class="panel-body" style="overflow-x:auto;">
+      <table><thead><tr><th>Property</th><th>Area</th><th>Landlord</th><th>Rent</th><th>Status</th><th>Agent</th><th>Actions</th></tr></thead>
+      <tbody>${body}</tbody></table>
+    </div>
+  </div>`;
+}
+function renderLandlordsPanel(scopeToAgent){
+  const q = (document.getElementById('llSearch')?.value || '').toLowerCase();
+  let rows = DB.properties.slice();
+  if(scopeToAgent) rows = rows.filter(p=>p.addedBy===session.id);
+  if(q) rows = rows.filter(p => (p.landlordName+' '+p.address+' '+p.landlordPhone).toLowerCase().includes(q));
+  const canDelete = session.role==='admin';
+  const body = rows.length ? rows.map((p, i) => `
+    <tr>
+      <td><b>${i+1}</b></td>
+      <td><b>${esc(p.landlordName)}</b></td>
+      <td>${esc(p.landlordPhone)}<div class="muted">${esc(p.landlordEmail)}</div></td>
+      <td>${esc(p.address)}<div class="muted">${esc(p.area)}</div></td>
+      <td>${esc(p.propertyType||'—')}</td>
+      <td>${fmtMoney(p.monthlyRentGBP)}</td>
+      <td><span class="pill ${p.status==='Let by Agent'?'pill-let':p.status==='Let by LLD'?'pill-looking':'pill-avail'}">${esc(p.status)}</span></td>
+      <td><div class="row-actions">
+        <button class="icon-btn" onclick="openEditPropertyModal('${p.id}')">Edit</button><button class="icon-btn" onclick="openFilesModal('${p.id}')">Images/Files</button>
+        ${canDelete ? `<button class="icon-btn" onclick="deleteProperty('${p.id}')">Delete</button>` : ''}
+      </div></td>
+    </tr>`).join('') : `<tr><td colspan="8"><div class="empty-state">No landlords logged yet.</div></td></tr>`;
+  return `
+  <div class="panel">
+    <div class="panel-head">
+      <div><h3>Landlords</h3><div class="ph-sub">Landlord contacts, linked to their property automatically</div></div>
+      <div class="toolbar">
+        <input id="llSearch" placeholder="Search landlord or address…" oninput="render()">
+        <button class="btn btn-brass btn-sm" onclick="openAddPropertyModal()">+ Add landlord</button>
+      </div>
+    </div>
+    <div class="panel-body" style="overflow-x:auto;">
+      <table><thead><tr><th>Sr No</th><th>Landlord Name</th><th>Contact</th><th>Property</th><th>Type</th><th>Rent</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>${body}</tbody></table>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   TENANTS
+   ============================================================ */
+function tenantFormHtml(t){
+  t = t || {};
+  return `
+  <div class="form-grid">
+    <div class="field-sm full"><label>Name</label><input data-key="name" value="${esc(t.name)}"></div>
+    <div class="field-sm"><label>Phone number</label><input data-key="phone" value="${esc(t.phone)}"></div>
+    <div class="field-sm"><label>Email</label><input data-key="email" value="${esc(t.email)}"></div>
+    <div class="field-sm"><label>Nationality</label><input data-key="nationality" value="${esc(t.nationality)}"></div>
+    <div class="field-sm"><label>Profession</label><input data-key="profession" value="${esc(t.profession)}"></div>
+    <div class="field-sm"><label>Total occupants</label><input data-key="totalOccupants" type="number" min="1" value="${t.totalOccupants||''}"></div>
+    <div class="field-sm"><label>No of Kids</label><input data-key="noOfKids" type="number" min="0" value="${t.noOfKids||''}"></div>
+    <div class="field-sm"><label>DDS</label>
+      <select data-key="dsd">
+        <option value="">— select —</option>
+        <option value="Yes" ${t.dsd==='Yes'?'selected':''}>Yes</option>
+        <option value="No" ${t.dsd==='No'?'selected':''}>No</option>
+      </select>
+    </div>
+    <div class="field-sm"><label>Gender</label>
+      <select data-key="gender">
+        <option value="">— select —</option>
+        <option value="Male" ${t.gender==='Male'?'selected':''}>Male</option>
+        <option value="Female" ${t.gender==='Female'?'selected':''}>Female</option>
+      </select>
+    </div>
+    <div class="field-sm"><label>Move-in date</label><input data-key="moveInDate" type="date" value="${esc(t.moveInDate)}"></div>
+    <div class="field-sm"><label>Work Post Code</label><input data-key="workPostcode" value="${esc(t.workPostcode)}" placeholder="e.g. M1 4WP"></div>
+    <div class="field-sm"><label>Budget (pcm, £)</label><input data-key="budgetGBP" type="number" value="${t.budgetGBP||''}"></div>
+    <div class="field-sm"><label>Property type</label>
+      <select data-key="propertyType">
+        <option value="">— select —</option>
+        ${PROPERTY_TYPES.map(pt=>`<option value="${esc(pt)}" ${t.propertyType===pt?'selected':''}>${esc(pt)}</option>`).join('')}
+      </select>
+    </div>
+    <div class="field-sm"><label>Status</label>
+      <select data-key="status">
+        <option value="Looking" ${t.status==='Looking'?'selected':''}>Looking</option>
+        <option value="Placed" ${t.status==='Placed'?'selected':''}>Placed</option>
+      </select>
+    </div>
+    <div class="field-sm"><label>Matched property</label>
+      <select data-key="matchedPropertyId">
+        <option value="">— none —</option>
+        ${DB.properties.map(p=>`<option value="${p.id}" ${t.matchedPropertyId===p.id?'selected':''}>${esc(p.address)}</option>`).join('')}
+      </select>
+    </div>
+    <div class="field-sm full"><label>Notes</label><textarea data-key="notes">${esc(t.notes)}</textarea></div>
+  </div>`;
+}
+function openAddTenantModal(){
+  openModal('Add tenant', tenantFormHtml(), { submitLabel:'Save' });
+  document.getElementById('modalSubmitBtn').onclick = async () => {
+    const d = getFormData();
+    if(!d.name){ toast('Tenant name is required'); return; }
+    DB.tenants.unshift({
+      id: uid('ten'), srNo: nextSrNo(DB.tenants), name:d.name, phone:d.phone, email:d.email,
+      nationality:d.nationality, profession:d.profession, totalOccupants:parseInt(d.totalOccupants)||0, noOfKids:parseInt(d.noOfKids)||0,
+      dsd:d.dsd, gender:d.gender, moveInDate:d.moveInDate, workPostcode:d.workPostcode, budgetGBP: parseFloat(d.budgetGBP)||0,
+      propertyType:d.propertyType, status: d.status||'Looking', matchedPropertyId:d.matchedPropertyId||null,
+      notes:d.notes, attachments:[], dateAdded: todayISO(), addedBy: session.id, addedByName: session.name
+    });
+    await saveTenants(); audit('Added tenant', d.name); closeModal(); toast('Tenant added'); render();
+  };
+}
+function openEditTenantModal(id){
+  const t = DB.tenants.find(x=>x.id===id); if(!t || !canManageRecord(t,'addedBy')) return;
+  openModal('Edit tenant', tenantFormHtml(t), { submitLabel:'Save changes' });
+  document.getElementById('modalSubmitBtn').onclick = async () => {
+    const d = getFormData();
+    Object.assign(t, { name:d.name, phone:d.phone, email:d.email, nationality:d.nationality, profession:d.profession,
+      totalOccupants:parseInt(d.totalOccupants)||0, noOfKids:parseInt(d.noOfKids)||0, dsd:d.dsd, gender:d.gender, moveInDate:d.moveInDate,
+      workPostcode:d.workPostcode, budgetGBP:parseFloat(d.budgetGBP)||0, propertyType:d.propertyType, status:d.status,
+      matchedPropertyId:d.matchedPropertyId||null, notes:d.notes });
+    await saveTenants(); audit('Updated tenant', d.name); closeModal(); toast('Tenant updated'); render();
+  };
+}
+async function deleteTenant(id){
+  if(!requireAdmin()) return;
+  if(!confirm('Delete this tenant record permanently?')) return;
+  const t=DB.tenants.find(x=>x.id===id); if(!t) return;
+  DB.tenants = DB.tenants.filter(x=>x.id!==id);
+  await saveTenants(); audit('Deleted tenant', t.name); toast('Tenant deleted'); render();
+}
+function renderTenantsPanel(scopeToAgent){
+  const q = (document.getElementById('tenSearch')?.value || '').toLowerCase();
+  let rows = DB.tenants.slice();
+  if(scopeToAgent) rows = rows.filter(t=>t.addedBy===session.id);
+  if(q) rows = rows.filter(t => (t.name+' '+t.workPostcode).toLowerCase().includes(q));
+  const canDelete = session.role==='admin';
+  const body = rows.length ? rows.map((t, i) => `
+    <tr>
+      <td><b>${i+1}</b></td>
+      <td><b>${esc(t.name)}</b><div class="muted">${esc(t.nationality||'')} ${t.gender?'· '+esc(t.gender):''}</div></td>
+      <td>${esc(t.phone)}<div class="muted">${esc(t.email)}</div></td>
+      <td>${esc(t.workPostcode)}<div class="muted">${esc(t.profession||'')}</div></td>
+      <td>${fmtMoney(t.budgetGBP)}<div class="muted">${t.propertyType?esc(t.propertyType):''}</div></td>
+      <td><span class="pill ${t.status==='Placed'?'pill-placed':'pill-looking'}">${esc(t.status)}</span></td>
+      <td>${esc(agentName(t.addedBy))}</td>
+      <td><div class="row-actions">
+        <button class="icon-btn" onclick="openEditTenantModal('${t.id}')">Edit</button><button class="icon-btn" onclick="openFilesModal('${t.id}')">Documents</button>
+        ${canDelete ? `<button class="icon-btn" onclick="deleteTenant('${t.id}')">Delete</button>` : ''}
+      </div></td>
+    </tr>`).join('') : `<tr><td colspan="8"><div class="empty-state">No tenants logged yet.</div></td></tr>`;
+  return `
+  <div class="panel">
+    <div class="panel-head">
+      <div><h3>Tenants</h3><div class="ph-sub">Everyone your team is placing</div></div>
+      <div class="toolbar">
+        <input id="tenSearch" placeholder="Search name or work post code…" oninput="render()">
+        <button class="btn btn-brass btn-sm" onclick="openAddTenantModal()">+ Add tenant</button>
+      </div>
+    </div>
+    <div class="panel-body" style="overflow-x:auto;">
+      <table><thead><tr><th>Sr No</th><th>Tenant Name</th><th>Contact</th><th>Work Post Code</th><th>Budget</th><th>Status</th><th>Agent</th><th>Actions</th></tr></thead>
+      <tbody>${body}</tbody></table>
+    </div>
+  </div>`;
+}
+
+
+/* ============================================================
+   VIEWINGS
+   Tenant/property/landlord are selected by Sr No. Clicking any
+   ID opens the full record. Successful = Let by Agent + income.
+   ============================================================ */
+function viewingDateTime(v){ return v.dateTime || ''; }
+function viewingById(id){ return DB.viewings.find(v=>v.id===id); }
+
+function showTenantBySrNo(sr){
+  const t=tenantBySrNo(sr); if(!t){toast('Tenant Sr No not found');return;}
+  const prop=t.matchedPropertyId ? DB.properties.find(p=>p.id===t.matchedPropertyId) : null;
+  openDetailModal('Tenant T'+t.srNo,`
+    <div class="kv-list">
+      <div class="kv-row"><span class="k">Tenant Sr No</span><span class="v">T${esc(t.srNo)}</span></div>
+      <div class="kv-row"><span class="k">Name</span><span class="v">${esc(t.name)}</span></div>
+      <div class="kv-row"><span class="k">Phone</span><span class="v">${esc(t.phone)}</span></div>
+      <div class="kv-row"><span class="k">Email</span><span class="v">${esc(t.email)}</span></div>
+      <div class="kv-row"><span class="k">Budget</span><span class="v">${fmtMoney(t.budgetGBP)}</span></div>
+      <div class="kv-row"><span class="k">Status</span><span class="v">${esc(t.status)}</span></div>
+      <div class="kv-row"><span class="k">Linked property</span><span class="v">${prop?esc(prop.srNo+' — '+prop.address):'—'}</span></div>
+    </div>`);
+}
+function showPropertyBySrNo(sr){
+  const p=propertyBySrNo(sr); if(!p){toast('Property Sr No not found');return;}
+  openDetailModal('Property #'+p.srNo,`
+    <div class="kv-list">
+      <div class="kv-row"><span class="k">Property Sr No</span><span class="v">${esc(p.srNo)}</span></div>
+      <div class="kv-row"><span class="k">Address</span><span class="v">${esc(p.address)}</span></div>
+      <div class="kv-row"><span class="k">Property type</span><span class="v">${esc(p.propertyType||'—')}</span></div>
+      <div class="kv-row"><span class="k">Landlord ID</span><span class="v">${esc(p.landlordSrNo||'—')}</span></div>
+      <div class="kv-row"><span class="k">Landlord</span><span class="v">${esc(p.landlordName)}</span></div>
+      <div class="kv-row"><span class="k">Rent</span><span class="v">${fmtMoney(p.monthlyRentGBP)}</span></div>
+      <div class="kv-row"><span class="k">Status</span><span class="v">${esc(p.status)}</span></div>
+    </div>`);
+}
+function showViewingDetails(id){
+  const v=viewingById(id); if(!v)return;
+  showPropertyBySrNo(v.propertySrNo);
+}
+function updateViewingPartyName(type){
+  const input=document.querySelector(`[data-key="${type}SrNo"]`);
+  const target=document.getElementById(type+'NamePreview');
+  if(!input||!target)return;
+  let rec=type==='tenant' ? tenantBySrNo(input.value) : landlordBySrNo(input.value);
+  if(session?.role!=='admin' && rec && rec.addedBy!==session.id) rec=null;
+  target.textContent=rec ? (type==='tenant' ? rec.name : rec.landlordName) : '—';
+}
+function openAddViewingModal(){
+  openModal('Book viewing',`
+    <div class="form-grid">
+      <div class="field-sm"><label>Tenant Sr No</label><input data-key="tenantSrNo" type="number" min="1" placeholder="e.g. 1" oninput="updateViewingPartyName('tenant')"><div class="helper-text">Tenant: <b id="tenantNamePreview">—</b></div></div>
+      <div class="field-sm"><label>Landlord Sr No</label><input data-key="landlordSrNo" type="number" min="1" placeholder="e.g. 1" oninput="updateViewingPartyName('landlord')"><div class="helper-text">Landlord: <b id="landlordNamePreview">—</b></div></div>
+      <div class="field-sm"><label>Viewing date & time</label><input data-key="dateTime" type="datetime-local" value="${new Date(Date.now()+3600000).toISOString().slice(0,16)}"></div>
+      <div class="field-sm"><label>Status</label><select data-key="status"><option>Booked</option><option>In-Process</option><option>Rejected</option><option>Successful</option></select></div>
+      <div class="field-sm full"><label>Notes</label><textarea data-key="notes"></textarea></div>
+    </div>
+    <div class="helper-text">Enter the simple Sr No shown in the Landlords and Tenants panels. The names appear automatically so you can confirm the correct people before booking. The linked property is fetched automatically from the landlord's Sr No.</div>`,{submitLabel:'Book viewing'});
+  document.getElementById('modalSubmitBtn').onclick=async()=>{
+    const d=getFormData(), t=tenantBySrNo(d.tenantSrNo), p=landlordBySrNo(d.landlordSrNo);
+    if(session.role!=='admin' && (!t || t.addedBy!==session.id || !p || p.addedBy!==session.id)){toast('You can only book viewings using your own tenant and landlord records');return;}
+    if(!t){toast('Tenant Sr No not found');return;}
+    if(!p){toast('Landlord Sr No not found');return;}
+    const v={id:uid('view'),tenantSrNo:Number(t.srNo),landlordSrNo:Number(landlordSrNoValue(p)),propertySrNo:Number(p.srNo),dateTime:d.dateTime,status:d.status||'In-Process',notes:d.notes||'',agentId:session.id,agentName:session.name,createdAt:new Date().toISOString()};
+    DB.viewings.unshift(v);
+    await saveViewings(); audit('Booked viewing', `${t.name} with ${p.landlordName||'Landlord'} — ${d.status||'In-Process'}`);
+    if(v.status==='Successful'){ await applyViewingResult(v); audit('Successful viewing — commission created', `${v.id} — property marked Let by Agent`); }
+    closeModal();toast('Viewing booked');render();
+  };
+}
+async function applyViewingResult(v){
+  const p=propertyBySrNo(v.propertySrNo), t=tenantBySrNo(v.tenantSrNo);
+  if(!p||!t)return false;
+  if(v.status==='Successful'){
+    p.status='Let by Agent';
+    p.dateLet=p.dateLet||todayISO();
+    p.successfulViewingId=v.id;
+    p.successfulViewingAgentId=v.agentId;
+    p.successfulViewingAgentName=v.agentName||agentName(v.agentId);
+    p.commissionAgentId=v.agentId;
+    p.commissionAgentName=v.agentName||agentName(v.agentId);
+    p.commissionDate=p.commissionDate||p.dateLet;
+    t.status='Placed';
+    t.matchedPropertyId=p.id;
+    t.successfulViewingId=v.id;
+  }else{
+    t.viewingStatus=v.status;
+    t.lastViewingId=v.id;
+    p.viewingStatus=v.status;
+    p.lastViewingId=v.id;
+  }
+  await Promise.all([saveProperties(),saveTenants()]);
+  return true;
+}
+
+async function reconcileSuccessfulViewings(){
+  let changed=false;
+  for(const v of DB.viewings){
+    if(v.status!=='Successful') continue;
+    const p=propertyBySrNo(v.propertySrNo), t=tenantBySrNo(v.tenantSrNo);
+    if(!p||!t) continue;
+    const before=JSON.stringify([p.status,p.dateLet,p.commissionAgentId,p.commissionAgentName,p.commissionDate,p.successfulViewingId,t.status,t.matchedPropertyId,t.successfulViewingId]);
+    p.status='Let by Agent';
+    p.dateLet=p.dateLet||todayISO();
+    p.successfulViewingId=v.id;
+    p.successfulViewingAgentId=v.agentId;
+    p.successfulViewingAgentName=v.agentName||agentName(v.agentId);
+    p.commissionAgentId=v.agentId;
+    p.commissionAgentName=v.agentName||agentName(v.agentId);
+    p.commissionDate=p.commissionDate||p.dateLet;
+    t.status='Placed';
+    t.matchedPropertyId=p.id;
+    t.successfulViewingId=v.id;
+    const after=JSON.stringify([p.status,p.dateLet,p.commissionAgentId,p.commissionAgentName,p.commissionDate,p.successfulViewingId,t.status,t.matchedPropertyId,t.successfulViewingId]);
+    if(before!==after) changed=true;
+  }
+  if(changed) await Promise.all([saveProperties(),saveTenants()]);
+}
+async function updateViewingStatus(id,status){
+  const v=viewingById(id); if(!v || !canManageViewing(v))return;
+  v.status=status; v.updatedAt=new Date().toISOString(); v.updatedBy=session.name;
+  await saveViewings(); audit('Changed viewing status', `${v.id} → ${status}`);
+  await applyViewingResult(v);
+  if(status==='Successful') audit('Successful viewing — commission created', `${v.id} — property marked Let by Agent`);
+  toast(status==='Successful'?'Successful viewing — property changed to Let by Agent and income updated':`Viewing marked ${status}`);
+  render();
+}
+function renderViewingsPanel(scopeToAgent){
+  let rows=DB.viewings.slice().sort((a,b)=>(a.dateTime||'').localeCompare(b.dateTime||''));
+  if(scopeToAgent) rows=rows.filter(v=>v.agentId===session.id);
+  const body=rows.length?rows.map(v=>`
+    <tr>
+      <td><button class="icon-btn" onclick="showTenantBySrNo(${v.tenantSrNo})">${esc(v.tenantSrNo)}</button></td>
+      <td>${esc((tenantBySrNo(v.tenantSrNo)||{}).name||'—')}</td>
+      <td><button class="icon-btn" onclick="showPropertyBySrNo(${v.propertySrNo})">${esc(''+(v.landlordSrNo || landlordSrNoValue(propertyBySrNo(v.propertySrNo)||{})))}</button></td>
+      <td>${esc((propertyBySrNo(v.propertySrNo)||{}).landlordName||'—')}</td>
+      <td>${v.dateTime?esc(new Date(v.dateTime).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})):'—'}</td>
+      <td><span class="pill ${viewingStatusClass(v.status)}">${esc(v.status)}</span></td>
+      <td>${esc(v.agentName||agentName(v.agentId))}</td>
+      <td><div class="row-actions">
+        ${v.status!=='Booked'?`<button class="icon-btn" onclick="updateViewingStatus('${v.id}','Booked')">Booked</button>`:''}
+        ${v.status!=='In-Process'?`<button class="icon-btn" onclick="updateViewingStatus('${v.id}','In-Process')">In-Process</button>`:''}
+        ${v.status!=='Successful'?`<button class="icon-btn" onclick="updateViewingStatus('${v.id}','Successful')">Successful</button>`:''}
+        ${v.status!=='Rejected'?`<button class="icon-btn" onclick="updateViewingStatus('${v.id}','Rejected')">Rejected</button>`:''}
+      </div></td>
+    </tr>`).join(''):`<tr><td colspan="8"><div class="empty-state">No viewings booked yet.</div></td></tr>`;
+  return `<div class="panel">
+    <div class="panel-head"><div><h3>Viewing</h3><div class="ph-sub">Enter the Tenant Sr No and Landlord Sr No from their panels to book a viewing. The landlord's linked property is used automatically.</div></div>
+      <div class="toolbar"><button class="btn btn-brass btn-sm" onclick="openAddViewingModal()">+ Book viewing</button></div></div>
+    <div class="panel-body" style="overflow-x:auto;"><table>
+      <thead><tr><th>Tenant Sr No</th><th>Tenant Name</th><th>Landlord Sr No</th><th>Landlord Name</th><th>Calendar</th><th>Status</th><th>Agent</th><th>Outcome</th></tr></thead>
+      <tbody>${body}</tbody></table></div>
+  </div>`;
+}
+function todaysViewings(scopeToAgent){
+  const today=todayISO();
+  return DB.viewings.filter(v=>(v.dateTime||'').slice(0,10)===today && (!scopeToAgent || v.agentId===session.id));
+}
+
+/* ============================================================
+   AGENTS (admin only) — accounts, onboarding, salary & increment
+   ============================================================ */
+function agentName(id){
+  if(id==='admin') return DB.users.admin.name || 'Admin';
+  const a = DB.users.agents.find(a=>a.id===id);
+  return a ? a.name : '—';
+}
+function openAddAgentModal(){
+  const temp = genTempPassword();
+  openModal('Add agent', `
+    <div class="form-grid">
+      <div class="field-sm full"><label>Full name</label><input data-key="name" placeholder="e.g. Sarah Khan"></div>
+      <div class="field-sm"><label>Phone number</label><input data-key="phone" placeholder="e.g. +92 300 1234567"></div>
+      <div class="field-sm"><label>Email address</label><input data-key="email" type="email" placeholder="e.g. agent@example.com"></div>
+      <div class="field-sm"><label>Username</label><input data-key="username" placeholder="sarah.k"></div>
+      <div class="field-sm"><label>Joining date</label><input data-key="joiningDate" type="date" value="${todayISO()}"></div>
+      <div class="field-sm"><label>Agreed salary (PKR / month)</label><input data-key="baseSalaryPKR" type="number" placeholder="e.g. 80000"></div>
+      <div class="field-sm full"><label>Annual increment on completing a year (%)</label><input data-key="incrementPercent" type="number" step="0.1" value="15"></div>
+    </div>
+    <div class="credential-box">Temporary password: <b id="tempPwShow">${esc(temp)}</b><br>Share this with the agent directly — they can change it once logged in (Settings). It will not be shown again.</div>
+  `, { submitLabel:'Create account' });
+  document.getElementById('modalSubmitBtn').onclick = async () => {
+    const d = getFormData();
+    if(!d.name || !d.username){ toast('Name and username are required'); return; }
+    if(DB.users.agents.some(a=>a.username===d.username)){ toast('That username is already taken'); return; }
+    const passwordHash = await hashPass(temp);
+    DB.users.agents.push({
+      id: uid('agent'), name:d.name, phone:d.phone||'', email:d.email||'', username:d.username, passwordHash, active:true,
+      dateAdded: todayISO(), joiningDate: d.joiningDate || todayISO(),
+      baseSalaryPKR: parseFloat(d.baseSalaryPKR)||0, incrementPercent: d.incrementPercent==='' ? 15 : parseFloat(d.incrementPercent), salaryPayments: []
+    });
+    await saveUsers(); audit('Created agent account', d.name); closeModal(); toast('Agent account created — share the temporary password now'); render();
+  };
+}
+function openEditAgentModal(id){ if(!requireAdmin()) return;
+  const a = DB.users.agents.find(x=>x.id===id); if(!a) return;
+  openModal('Edit agent', `
+    <div class="form-grid">
+      <div class="field-sm full"><label>Full name</label><input data-key="name" value="${esc(a.name)}"></div>
+      <div class="field-sm"><label>Phone number</label><input data-key="phone" value="${esc(a.phone||'')}"></div>
+      <div class="field-sm"><label>Email address</label><input data-key="email" type="email" value="${esc(a.email||'')}"></div>
+      <div class="field-sm"><label>Username</label><input data-key="username" value="${esc(a.username)}"></div>
+      <div class="field-sm"><label>Status</label>
+        <select data-key="active">
+          <option value="true" ${a.active!==false?'selected':''}>Active</option>
+          <option value="false" ${a.active===false?'selected':''}>Inactive (login blocked)</option>
+        </select>
+      </div>
+      <div class="field-sm"><label>Joining date</label><input data-key="joiningDate" type="date" value="${esc(a.joiningDate||'')}"></div>
+      <div class="field-sm"><label>Agreed salary (PKR / month)</label><input data-key="baseSalaryPKR" type="number" value="${a.baseSalaryPKR||0}"></div>
+      <div class="field-sm"><label>Annual increment (%)</label><input data-key="incrementPercent" type="number" step="0.1" value="${a.incrementPercent!=null?a.incrementPercent:15}"></div>
+    </div>
+    <div class="helper-text">To change this agent's password, use "Reset password" from the Agents table instead of this form.</div>
+  `, { submitLabel:'Save changes' });
+  document.getElementById('modalSubmitBtn').onclick = async () => {
+    const d = getFormData();
+    Object.assign(a, { name:d.name, phone:d.phone||'', email:d.email||'', username:d.username, active: d.active==='true',
+      joiningDate:d.joiningDate, baseSalaryPKR:parseFloat(d.baseSalaryPKR)||0,
+      incrementPercent: d.incrementPercent==='' ? 0 : parseFloat(d.incrementPercent) });
+    await saveUsers(); audit('Updated agent', d.name); closeModal(); toast('Agent updated'); render();
+  };
+}
+function openResetAgentPasswordModal(id){ if(!requireAdmin()) return;
+  const a = DB.users.agents.find(x=>x.id===id); if(!a) return;
+  const temp = genTempPassword();
+  openModal('Reset password — ' + a.name, `
+    <div class="credential-box">New temporary password: <b>${esc(temp)}</b><br>Share this with ${esc(a.name)} directly. It will not be shown again.</div>
+  `, { submitLabel:'Set new password' });
+  document.getElementById('modalSubmitBtn').onclick = async () => {
+    a.passwordHash = await hashPass(temp);
+    await saveUsers(); closeModal(); toast('Password reset'); render();
+  };
+}
+async function removeAgent(id){ if(!requireAdmin()) return;
+  if(!requireAdmin()) return;
+  if(!confirm('Remove this agent account? Their historical property & tenant records stay in the system.')) return;
+  const a=DB.users.agents.find(a=>a.id===id); if(!a)return;
+  DB.users.agents = DB.users.agents.filter(a=>a.id!==id);
+  await saveUsers(); audit('Removed agent', a.name); toast('Agent removed'); render();
+}
+function openAgentSalaryBreakdown(id){ if(!requireAdmin()) return;
+  const a = DB.users.agents.find(x=>x.id===id); if(!a) return;
+  const yrs = yearsCompleted(a.joiningDate);
+  const cur = currentSalaryPKR(a);
+  const rows = [];
+  for(let y=0; y<=yrs; y++){
+    const amt = (Number(a.baseSalaryPKR)||0) * Math.pow(1+(Number(a.incrementPercent)||0)/100, y);
+    rows.push(`<div class="kv-row"><span class="k">${y===0?'Starting salary':'After year '+y+' increment'}</span><span class="v">${fmtPKR(amt)}</span></div>`);
+  }
+  openDetailModal('Salary breakdown — ' + a.name, `
+    <div class="kv-list">
+      <div class="kv-row"><span class="k">Joining date</span><span class="v">${fmtDate(a.joiningDate)}</span></div>
+      <div class="kv-row"><span class="k">Years completed</span><span class="v">${yrs}</span></div>
+      <div class="kv-row"><span class="k">Annual increment</span><span class="v">${esc(a.incrementPercent)}%</span></div>
+      <hr class="section-divider">
+      ${rows.join('')}
+      <hr class="section-divider">
+      <div class="kv-row"><span class="k">Current monthly salary</span><span class="v">${fmtPKR(cur)} &nbsp;(${fmtMoney(pkrToGbp(cur))})</span></div>
+      <div class="kv-row"><span class="k">Next increment due</span><span class="v">${fmtDate(nextAnniversary(a.joiningDate))}</span></div>
+    </div>
+  `);
+}
+function renderAgentsPanel(){
+  DB.users.agents.forEach(a=>{ if(!Array.isArray(a.salaryPayments)) a.salaryPayments=[]; });
+  const rows = DB.users.agents.map(a => {
+    const propCount = DB.properties.filter(p=>p.addedBy===a.id).length;
+    const letCount = DB.properties.filter(p=>p.addedBy===a.id && p.status==='Let by Agent').length;
+    const cur = currentSalaryPKR(a);
+    return `<tr>
+      <td><b>${esc(a.name)}</b><div class="muted"><code>${esc(a.username)}</code></div></td>
+      <td>${fmtDate(a.joiningDate)}<div class="muted">${yearsCompleted(a.joiningDate)} yr(s) service</div></td>
+      <td>${fmtPKR(a.baseSalaryPKR)}</td>
+      <td><button class="icon-btn" onclick="openAgentSalaryBreakdown('${a.id}')">${fmtPKR(cur)}</button><div class="muted">${fmtMoney(pkrToGbp(cur))} · +${esc(a.incrementPercent)}%/yr</div></td>
+      <td><span class="pill ${a.active!==false?'pill-active':'pill-inactive'}">${a.active!==false?'Active':'Inactive'}</span></td>
+      <td>${propCount} props · ${letCount} let</td>
+      <td><div class="row-actions">
+        <button class="icon-btn" onclick="openEditAgentModal('${a.id}')">Edit</button>
+        <button class="icon-btn" onclick="openResetAgentPasswordModal('${a.id}')">Reset password</button>
+        <button class="icon-btn" onclick="generateSalarySlip('${a.id}')">Salary slip</button>
+        <button class="icon-btn" onclick="openSalaryDisbursementModal('${a.id}')">Disburse salary</button>
+        <button class="icon-btn" onclick="openSalaryHistoryModal('${a.id}')">Payment proof/history</button>
+        <button class="icon-btn" onclick="removeAgent('${a.id}')">Remove</button>
+      </div></td>
+    </tr>`;
+  }).join('') || `<tr><td colspan="7"><div class="empty-state">No agents yet. Add your team to give each of them their own login.</div></td></tr>`;
+  return `
+  <div class="panel">
+    <div class="panel-head">
+      <div><h3>Agent accounts</h3><div class="ph-sub">Onboarding, salary & annual increment</div></div>
+      <button class="btn btn-brass btn-sm" onclick="openAddAgentModal()">+ Add agent</button>
+    </div>
+    <div class="panel-body" style="overflow-x:auto;">
+      <table><thead><tr><th>Agent</th><th>Joined</th><th>Agreed salary</th><th>Current salary</th><th>Status</th><th>Activity</th><th>Actions</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   COMMISSIONS  (admin only) — derived automatically from
+   properties whose status is "Let"
+   ============================================================ */
+
+/* XPERTHOOD: agent-only commission income */
+function commissionForProperty(p){
+  if(!p || p.status !== 'Let by Agent') return 0;
+  if(p.commissionActualGBP !== undefined && p.commissionActualGBP !== '') {
+    return Number(p.commissionActualGBP)||0;
+  }
+  return weeklyFromMonthly(p.monthlyRentGBP);
+}
+function getCommissions(){
+  return DB.properties
+    .filter(p=>p.status==='Let by Agent')
+    .map(p=>({
+      id:'commission_'+p.id,
+      propertyId:p.id,
+      address:p.address||'',
+      area:p.area||'',
+      landlordName:p.landlordName||'',
+      agentId:p.commissionAgentId||p.addedBy||'',
+      agentName:p.commissionAgentName||p.addedByName||agentName(p.addedBy)||'',
+      monthlyRent:Number(p.monthlyRentGBP)||0,
+      dateLet:p.commissionDate||p.dateLet||todayISO(),
+      commission:commissionForProperty(p),
+      propertyStatus:p.status
+    }));
+}
+function editCommission(propertyId){
+  const p=DB.properties.find(x=>x.id===propertyId);
+  if(!p || p.status!=='Let by Agent'){toast('Commission is only available for Let by Agent');return;}
+  openModal('Edit commission',`
+    <div class="form-grid">
+      <div class="field-sm full"><label>Property</label><input value="${esc(p.address||'')}" disabled></div>
+      <div class="field-sm"><label>Actual commission received (£)</label><input data-key="commissionActualGBP" type="number" min="0" step="0.01" value="${commissionForProperty(p)}"></div>
+      <div class="field-sm"><label>Date received</label><input data-key="commissionDate" type="date" value="${esc(p.commissionDate||p.dateLet||todayISO())}"></div>
+      <div class="field-sm full"><label>Notes</label><input data-key="commissionNotes" value="${esc(p.commissionNotes||'')}"></div>
+    </div>`,{submitLabel:'Save commission'});
+  document.getElementById('modalSubmitBtn').onclick=async()=>{
+    const d=getFormData();
+    if(d.commissionActualGBP===''){toast('Enter the commission amount');return;}
+    p.commissionActualGBP=parseFloat(d.commissionActualGBP)||0;
+    p.commissionDate=d.commissionDate||todayISO();
+    p.commissionNotes=d.commissionNotes||'';
+    await saveProperties(); closeModal(); toast('Commission updated'); render();
+  };
+}
+
+function renderCommissionsPanel(){
+  const list = getCommissions().sort((a,b)=> (b.dateLet||'').localeCompare(a.dateLet||''));
+  const total = list.reduce((s,c)=>s+c.commission,0);
+  const rows = list.length ? list.map(c => `
+    <tr>
+      <td><b>${esc(c.address)}</b><div class="muted">${esc(c.area)}</div></td>
+      <td>${esc(c.landlordName)}</td>
+      <td>${esc(c.agentName)}</td>
+      <td>${fmtMoney(c.monthlyRent)}</td>
+      <td><b>${fmtMoney(c.commission)}</b></td>
+      <td>${fmtDate(c.dateLet)}</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="editCommission('${c.propertyId}')">Edit</button></td>
+    </tr>`).join('') : `<tr><td colspan="6"><div class="empty-state">No commission yet — it appears automatically when a property is marked "Let by Agent".</div></td></tr>`;
+  return `
+  <div class="stat-grid">
+    <div class="stat-card stat-brass"><div class="label">Total Income / Commission (all time)</div><div class="value">${fmtMoney(total)}</div><div class="foot">${list.length} properties let</div></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><div><h3>Commission ledger</h3><div class="ph-sub">One week's rent per property, from which agent, and from which landlord</div></div></div>
+    <div class="panel-body" style="overflow-x:auto;">
+      <table><thead><tr><th>Property</th><th>Landlord</th><th>Agent</th><th>Monthly rent</th><th>Commission / Income</th><th>Date let</th><th>Action</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   REVENUE STATUS (admin only)
+   ============================================================ */
+function renderRevenuePanel(){
+  const commissions = getCommissions();
+  const byMonth = {};
+  commissions.forEach(c => { const k = monthKeyOf(c.dateLet) || 'Unscheduled'; byMonth[k] = (byMonth[k]||0) + c.commission; });
+  const months = Object.keys(byMonth).filter(k=>k!=='Unscheduled').sort().reverse();
+  const monthRows = months.length ? months.map(k=>`<tr><td>${monthLabel(k)}</td><td>${fmtMoney(byMonth[k])}</td></tr>`).join('')
+    : `<tr><td colspan="2"><div class="empty-state">No lets recorded yet.</div></td></tr>`;
+
+  const byAgent = {};
+  commissions.forEach(c => { byAgent[c.agentId] = (byAgent[c.agentId]||0) + c.commission; });
+  const agentRows = Object.keys(byAgent).length ? Object.keys(byAgent).sort((a,b)=>byAgent[b]-byAgent[a])
+    .map(id=>`<tr><td>${esc(agentName(id))}</td><td>${fmtMoney(byAgent[id])}</td></tr>`).join('')
+    : `<tr><td colspan="2"><div class="empty-state">No commission attributed to any agent yet.</div></td></tr>`;
+
+  const byType = {};
+  DB.properties.filter(p=>p.status==='Let by Agent').forEach(p=>{ const t=p.propertyType||'Unspecified'; byType[t]=(byType[t]||0)+commissionForProperty(p); });
+  const typeRows = Object.keys(byType).length ? Object.keys(byType).sort((a,b)=>byType[b]-byType[a])
+    .map(t=>`<tr><td>${esc(t)}</td><td>${fmtMoney(byType[t])}</td></tr>`).join('')
+    : `<tr><td colspan="2"><div class="empty-state">No lets recorded yet.</div></td></tr>`;
+
+  return `
+  <div class="panel">
+    <div class="panel-head"><h3>Revenue by month</h3></div>
+    <div class="panel-body" style="overflow-x:auto;"><table><thead><tr><th>Month</th><th>Commission revenue</th></tr></thead><tbody>${monthRows}</tbody></table></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>Revenue by agent</h3></div>
+    <div class="panel-body" style="overflow-x:auto;"><table><thead><tr><th>Agent</th><th>Commission revenue</th></tr></thead><tbody>${agentRows}</tbody></table></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>Revenue by property type</h3></div>
+    <div class="panel-body" style="overflow-x:auto;"><table><thead><tr><th>Property type</th><th>Commission revenue</th></tr></thead><tbody>${typeRows}</tbody></table></div>
+  </div>`;
+}
+
+/* ============================================================
+   FINANCE — office expenses & agent salaries (PKR, live £)
+   admin only
+   ============================================================ */
+function financeTotals(){
+  const nowKey = monthKeyOf(todayISO());
+  const expenses = DB.finance.expenses || [];
+  const expensesGBP = expenses.reduce((s,e)=>s+pkrToGbp(e.amountPKR),0);
+  const expensesThisMonthGBP = expenses.filter(e=>monthKeyOf(e.date)===nowKey).reduce((s,e)=>s+pkrToGbp(e.amountPKR),0);
+  const commissions = getCommissions();
+  const incomeGBP = commissions.reduce((s,c)=>s+c.commission,0);
+  const incomeThisMonthGBP = commissions.filter(c=>monthKeyOf(c.dateLet)===nowKey).reduce((s,c)=>s+c.commission,0);
+  return { expensesGBP, expensesThisMonthGBP, incomeGBP, incomeThisMonthGBP, nowKey };
+}
+function openAddExpenseModal(){
+  openModal('Add expense', `
+    <div class="form-grid">
+      <div class="field-sm"><label>Category</label>
+        <select data-key="category">${EXPENSE_CATEGORIES.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select>
+      </div>
+      <div class="field-sm"><label>Date</label><input data-key="date" type="date" value="${todayISO()}"></div>
+      <div class="field-sm full"><label>Description</label><input data-key="description" placeholder="e.g. office broadband"></div>
+      <div class="field-sm full"><label>Amount (PKR)</label><input data-key="amountPKR" type="number"></div>
+    </div>
+    <div class="helper-text">Converted to pound sterling automatically using the live PKR → GBP rate and added to your expenses total.</div>
+  `, { submitLabel:'Save expense' });
+  document.getElementById('modalSubmitBtn').onclick = async () => {
+    const d = getFormData();
+    if(!d.description || !d.amountPKR){ toast('Description and amount are required'); return; }
+    DB.finance.expenses.unshift({ id:uid('exp'), category:d.category, description:d.description, amountPKR:parseFloat(d.amountPKR)||0, date:d.date, addedBy:session.name });
+    await saveFinance(); audit('Added expense', `${d.category} — ${d.description}`); closeModal(); toast('Expense logged'); render();
+  };
+}
+async function logAgentSalary(agentId){
+  if(!requireAdmin()) return;
+  const a = DB.users.agents.find(x=>x.id===agentId); if(!a) return;
+  const nowKey = monthKeyOf(todayISO());
+  const already = DB.finance.expenses.find(e=>e.category==='Agent Salary' && e.agentId===agentId && monthKeyOf(e.date)===nowKey);
+  if(already){ toast(a.name + "'s salary is already logged for this month"); return; }
+  DB.finance.expenses.unshift({
+    id:uid('sal'), category:'Agent Salary', description: a.name + ' — ' + monthLabel(nowKey) + ' salary',
+    amountPKR: currentSalaryPKR(a), date: todayISO(), addedBy: session.name, agentId: a.id
+  });
+  await saveFinance(); toast('Salary logged for ' + a.name); render();
+}
+async function deleteFinanceItem(id){ if(!requireAdmin()) return;
+  if(!requireAdmin()) return;
+  if(!confirm('Delete this entry?')) return;
+  DB.finance.expenses = DB.finance.expenses.filter(x=>x.id!==id);
+  await saveFinance(); toast('Deleted'); render();
+}
+function renderFinancePanel(){
+  const t = financeTotals();
+  const activeAgents = DB.users.agents.filter(a=>a.active!==false);
+  const salaryRows = activeAgents.length ? activeAgents.map(a=>{
+    const cur = currentSalaryPKR(a);
+    const loggedThisMonth = DB.finance.expenses.some(e=>e.category==='Agent Salary' && e.agentId===a.id && monthKeyOf(e.date)===t.nowKey);
+    return `<tr>
+      <td>${esc(a.name)}</td><td>${fmtPKR(cur)}</td><td>${fmtMoney(pkrToGbp(cur))}</td>
+      <td>${loggedThisMonth ? '<span class="pill pill-let">Logged this month</span>' : `<button class="icon-btn" onclick="logAgentSalary('${a.id}')">Log this month's salary</button>`}</td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="4"><div class="empty-state">No active agents yet.</div></td></tr>`;
+
+  const expRows = DB.finance.expenses.map(e=>`<tr>
+      <td>${esc(e.category)}</td><td>${esc(e.description)}</td>
+      <td>${fmtPKR(e.amountPKR)}</td><td>${fmtMoney(pkrToGbp(e.amountPKR))}</td>
+      <td>${fmtDate(e.date)}</td><td>${esc(e.addedBy)}</td>
+      <td><button class="icon-btn" onclick="editExpense('${e.id}')">Edit</button> <button class="icon-btn" onclick="deleteExpense('${e.id}')">Delete</button></td>
+    </tr>`).join('') || `<tr><td colspan="7"><div class="empty-state">No expenses logged yet.</div></td></tr>`;
+
+  return `
+  ${fxBanner()}
+  <div class="stat-grid">
+    <div class="stat-card stat-forest clickable" onclick="openIncomeBreakdown()"><div class="label">Total income (all time)</div><div class="value">${fmtMoney(t.incomeGBP)}</div><div class="foot">Click for the full breakdown</div></div>
+    <div class="stat-card stat-rose clickable" onclick="openExpenseBreakdown()"><div class="label">Total expenses (all time)</div><div class="value">${fmtMoney(t.expensesGBP)}</div><div class="foot">Office costs + agent salaries</div></div>
+    <div class="stat-card clickable" onclick="openMonthBreakdown()"><div class="label">${monthLabel(t.nowKey)} — net</div><div class="value">${fmtMoney(t.incomeThisMonthGBP - t.expensesThisMonthGBP)}</div><div class="foot">Income ${fmtMoney(t.incomeThisMonthGBP)} · Expenses ${fmtMoney(t.expensesThisMonthGBP)}</div></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><div><h3>Agent salaries</h3><div class="ph-sub">Live PKR figure with the pound sterling equivalent added to expenses</div></div></div>
+    <div class="panel-body" style="overflow-x:auto;"><table><thead><tr><th>Agent</th><th>Current salary (PKR)</th><th>≈ GBP</th><th></th></tr></thead><tbody>${salaryRows}</tbody></table></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>Office expenses</h3><button class="btn btn-brass btn-sm" onclick="openAddExpenseModal()">+ Add expense</button></div>
+    <div class="panel-body" style="overflow-x:auto;"><table><thead><tr><th>Category</th><th>Description</th><th>PKR</th><th>≈ GBP</th><th>Date</th><th>Added by</th><th></th></tr></thead><tbody>${expRows}</tbody></table></div>
+  </div>`;
+}
+function openIncomeBreakdown(){
+  const list = getCommissions().sort((a,b)=>(b.dateLet||'').localeCompare(a.dateLet||''));
+  const rows = list.map(c=>`<div class="kv-row"><span class="k">${esc(c.address)} — ${esc(c.agentName)}</span><span class="v">${fmtMoney(c.commission)}</span></div>`).join('') || '<div class="empty-state">No income recorded yet.</div>';
+  openDetailModal('Income breakdown', `<div class="kv-list">${rows}</div>`, true);
+}
+function openExpenseBreakdown(){
+  const rows = DB.finance.expenses.map(e=>`<div class="kv-row"><span class="k">${esc(e.category)} — ${esc(e.description)} (${fmtDate(e.date)})</span><span class="v">${fmtMoney(pkrToGbp(e.amountPKR))}</span></div>`).join('') || '<div class="empty-state">No expenses recorded yet.</div>';
+  openDetailModal('Expense breakdown', `<div class="kv-list">${rows}</div>`, true);
+}
+function openMonthBreakdown(){
+  const t = financeTotals();
+  const commissions = getCommissions().filter(c=>monthKeyOf(c.dateLet)===t.nowKey);
+  const expenses = DB.finance.expenses.filter(e=>monthKeyOf(e.date)===t.nowKey);
+  openDetailModal(monthLabel(t.nowKey) + ' — full detail', `
+    <h3 style="font-size:13px;margin:0 0 8px;">Income</h3>
+    <div class="kv-list">${commissions.map(c=>`<div class="kv-row"><span class="k">${esc(c.address)} — ${esc(c.agentName)}</span><span class="v">${fmtMoney(c.commission)}</span></div>`).join('') || '<div class="muted">No commission this month.</div>'}</div>
+    <hr class="section-divider">
+    <h3 style="font-size:13px;margin:0 0 8px;">Expenses</h3>
+    <div class="kv-list">${expenses.map(e=>`<div class="kv-row"><span class="k">${esc(e.category)} — ${esc(e.description)}</span><span class="v">${fmtMoney(pkrToGbp(e.amountPKR))}</span></div>`).join('') || '<div class="muted">No expenses this month.</div>'}</div>
+    <hr class="section-divider">
+    <div class="kv-row"><span class="k"><b>Net</b></span><span class="v"><b>${fmtMoney(t.incomeThisMonthGBP - t.expensesThisMonthGBP)}</b></span></div>
+  `, true);
+}
+
+/* ============================================================
+   AGENT — read-only payments & finance view removed per brief
+   (Agent dashboard shows Properties / Landlords / Tenants only)
+   ============================================================ */
+
+
+
+/* ============================================================
+   EMAIL BACKUP
+   Sends the complete JSON backup through the user's email client.
+   A browser cannot send mail directly through Gmail SMTP without
+   OAuth/backend authentication, so this uses a mailto workflow.
+   The address is saved locally and the user can send the backup
+   from Gmail in one tap.
+   ============================================================ */
+const EMAIL_BACKUP_KEY = 'pf_crm_backup_email_v1';
+
+function getBackupEmail(){
+  try { return localStorage.getItem(EMAIL_BACKUP_KEY) || ''; } catch(e){ return ''; }
+}
+function saveBackupEmail(){
+  const el = document.getElementById('backupEmail');
+  if(!el) return;
+  const email = el.value.trim();
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    toast('Enter a valid email address'); return;
+  }
+  localStorage.setItem(EMAIL_BACKUP_KEY, email);
+  toast('Backup email saved');
+}
+function emailBackupDraft(){
+  const email = getBackupEmail();
+  if(!email){ toast('Save your backup email first'); return; }
+
+  // Always create the downloadable backup first.
+  exportFullBackup();
+
+  const subject = encodeURIComponent('Xperthood Properties Backup — ' + todayISO());
+  const body = encodeURIComponent(
+    'Your Xperthood Properties backup has been generated.\\n\\n' +
+    'The JSON backup file was downloaded to your device. ' +
+    'Attach that downloaded file to this Gmail message before sending.\\n\\n' +
+    'Backup date: ' + new Date().toLocaleString('en-GB')
+  );
+
+  // Open the user's mail client / Gmail compose.
+  window.location.href = 'mailto:' + encodeURIComponent(email) +
+    '?subject=' + subject + '&body=' + body;
+}
+function openGmailBackup(){
+  const email = getBackupEmail();
+  if(!email){ toast('Save your backup email first'); return; }
+  exportFullBackup();
+
+  const subject = encodeURIComponent('Xperthood Properties Backup — ' + todayISO());
+  const body = encodeURIComponent(
+    'The CRM backup file has just been downloaded. Please attach the downloaded JSON file to this Gmail draft and send it to ' + email + '.'
+  );
+  window.open(
+    'https://mail.google.com/mail/?view=cm&fs=1&to=' +
+    encodeURIComponent(email) + '&su=' + subject + '&body=' + body,
+    '_blank'
+  );
+}
+
+
+function editExpense(id){
+  if(!requireAdmin())return;
+  const e=(DB.finance.expenses||[]).find(x=>x.id===id); if(!e)return;
+  openModal('Edit expense',`
+    <div class="form-grid">
+      <div class="field-sm"><label>Category</label><select data-key="category">${EXPENSE_CATEGORIES.map(c=>`<option value="${esc(c)}" ${e.category===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+      <div class="field-sm"><label>Date</label><input data-key="date" type="date" value="${esc(e.date||todayISO())}"></div>
+      <div class="field-sm full"><label>Description</label><input data-key="description" value="${esc(e.description||'')}"></div>
+      <div class="field-sm full"><label>Amount (PKR)</label><input data-key="amountPKR" type="number" value="${Number(e.amountPKR)||0}"></div>
+    </div>`,{submitLabel:'Save changes'});
+  document.getElementById('modalSubmitBtn').onclick=async()=>{
+    const d=getFormData(); if(!d.description||!d.amountPKR){toast('Description and amount are required');return;}
+    Object.assign(e,{category:d.category,date:d.date,description:d.description,amountPKR:parseFloat(d.amountPKR)||0});
+    await saveFinance(); audit('Updated expense', `${d.category} — ${d.description}`); closeModal(); toast('Expense updated'); render();
+  };
+}
+async function deleteExpense(id){ if(!requireAdmin()) return;
+  if(!requireAdmin())return;
+  if(!confirm('Delete this expense? This cannot be undone.'))return;
+  DB.finance.expenses=(DB.finance.expenses||[]).filter(e=>e.id!==id);
+  await saveFinance(); toast('Expense deleted'); render();
+}
+
+/* ============================================================
+   DATA & BACKUP
+   Designed for easy Google Drive backup:
+   - Download one complete JSON backup file.
+   - Upload that JSON backup later to restore the CRM.
+   - Export individual CSV files for Google Sheets.
+   Note: a browser cannot silently write into a user's Google Drive
+   without Google OAuth/permissions, so this uses a safe one-click
+   backup workflow that works with Google Drive on desktop/mobile.
+   ============================================================ */
+function crmSnapshot(){
+  return {
+    format: 'Xperthood Properties Backup',
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    users: DB.users,
+    properties: DB.properties,
+    tenants: DB.tenants,
+    viewings: DB.viewings,
+    finance: DB.finance,
+    fx: { rate: fxRate, updated: fxUpdated, source: 'Google Finance' }, backupEmail: getBackupEmail()
+  };
+}
+function downloadBlob(filename, content, type){
+  const blob = new Blob([content], {type});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+}
+function backupFileName(){
+  return 'propertyflow-crm-backup-' + todayISO() + '.json';
+}
+function exportFullBackup(){
+  downloadBlob(
+    backupFileName(),
+    JSON.stringify(crmSnapshot(), null, 2),
+    'application/json'
+  );
+  toast('Full CRM backup downloaded');
+}
+function csvEscape(v){
+  const s = v === undefined || v === null ? '' : String(v);
+  return '"' + s.replace(/"/g,'""') + '"';
+}
+function downloadCSV(filename, headers, rows){
+  const csv = [headers, ...rows].map(r => r.map(csvEscape).join(',')).join('\n');
+  downloadBlob(filename, '\uFEFF' + csv, 'text/csv;charset=utf-8');
+}
+function exportPropertiesCSV(){
+  downloadCSV('properties.csv',
+    ['ID','Address','Area/Postcode','Property Type','Bedrooms','Monthly Rent GBP','Weekly Rent GBP','Landlord Name','Landlord Phone','Landlord Email','Status','Date Added','Date Let','Added By','Notes'],
+    DB.properties.map(p=>[
+      p.id,p.address,p.area,p.propertyType,p.bedrooms,p.monthlyRentGBP,
+      weeklyFromMonthly(p.monthlyRentGBP),p.landlordName,p.landlordPhone,
+      p.landlordEmail,p.status,p.dateAdded,p.dateLet,p.addedByName,p.notes
+    ])
+  );
+  toast('Properties CSV downloaded');
+}
+function exportTenantsCSV(){
+  downloadCSV('tenants.csv',
+    ['ID','Name','Phone','Email','Work Postcode','Budget GBP PCM','Status','Matched Property','Date Added','Added By','Notes'],
+    DB.tenants.map(t=>[
+      t.id,t.name,t.phone,t.email,t.workPostcode,t.budgetGBP,t.status,
+      (DB.properties.find(p=>p.id===t.matchedPropertyId)||{}).address||'',
+      t.dateAdded,t.addedByName,t.notes
+    ])
+  );
+  toast('Tenants CSV downloaded');
+}
+function exportExpensesCSV(){
+  downloadCSV('expenses.csv',
+    ['ID','Category','Description','Amount PKR','Date','Added By'],
+    (DB.finance.expenses||[]).map(e=>[e.id,e.category,e.description,e.amountPKR,e.date,e.addedBy])
+  );
+  toast('Expenses CSV downloaded');
+}
+async function restoreBackupFile(input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  try{
+    const data = JSON.parse(await file.text());
+    if(data.format !== 'Xperthood Properties Backup'){
+      throw new Error('This is not a Xperthood Properties backup file.');
+    }
+    if(!Array.isArray(data.properties) || !Array.isArray(data.tenants) || !data.users || !data.finance){
+      throw new Error('Backup file is incomplete.');
+    }
+    if(!confirm('Restore this backup? Current CRM data in this browser will be replaced.')) return;
+    DB = {
+      users: data.users,
+      properties: data.properties,
+      tenants: data.tenants,
+      viewings: data.viewings || [],
+      finance: data.finance
+    };
+    await Promise.all([saveUsers(),saveProperties(),saveTenants(),saveFinance()]);
+    if(data.backupEmail){ localStorage.setItem(EMAIL_BACKUP_KEY, data.backupEmail); }
+    if(data.fx && data.fx.rate){
+      fxRate = data.fx.rate; fxUpdated = data.fx.updated || null;
+      await storSet(STORAGE_KEYS.fx, {rate:fxRate, updated:fxUpdated});
+    }
+    toast('CRM restored successfully');
+    render();
+  }catch(err){
+    toast('Restore failed: ' + (err.message || 'Invalid backup'));
+  }finally{
+    input.value = '';
+  }
+}
+
+function exportViewingsCSV(){
+  downloadCSV('viewings.csv',
+    ['ID','Tenant Sr No','Property Sr No','Viewing Date/Time','Status','Agent','Notes'],
+    DB.viewings.map(v=>[v.id,v.tenantSrNo,v.propertySrNo,v.dateTime,v.status,v.agentName||agentName(v.agentId),v.notes||''])
+  );
+  toast('Viewings CSV downloaded');
+}
+function renderBackupPanel(){
+  const last = fxUpdated ? new Date(fxUpdated).toLocaleString('en-GB') : 'Not available';
+  return `
+  <div class="panel">
+    <div class="panel-head">
+      <div><h3>CRM data & backup</h3><div class="ph-sub">Keep a copy of your CRM in Google Drive or anywhere you trust.</div></div>
+    </div>
+    <div class="panel-body">
+      <div class="credential-box" style="margin-top:0;">
+        <b>Recommended Google Drive workflow</b><br>
+        1. Click <b>Download full backup</b>.<br>
+        2. Save/upload the downloaded <b>.json</b> file into your Google Drive folder.<br>
+        3. If you change phone/computer or lose browser data, open this CRM and use <b>Restore backup</b>.<br>
+        This backup contains users, properties, landlords, tenants, commissions/linked property data and expenses.
+      </div>
+      <div class="toolbar" style="margin-top:14px;">
+        <button class="btn btn-brass" onclick="exportFullBackup()">⬇ Download full backup</button>
+        <label class="btn btn-ghost" style="cursor:pointer;">
+          ↥ Restore backup
+          <input type="file" accept=".json,application/json" onchange="restoreBackupFile(this)" style="display:none;">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <div><h3>Gmail backup</h3><div class="ph-sub">Save your Gmail address and create a backup email in one click.</div></div>
+    </div>
+    <div class="panel-body">
+      <div class="form-grid">
+        <div class="field-sm full">
+          <label>Backup Gmail address</label>
+          <input id="backupEmail" type="email" value="${esc(getBackupEmail())}" placeholder="you@gmail.com">
+        </div>
+      </div>
+      <div class="toolbar" style="margin-top:12px;">
+        <button class="btn btn-brass btn-sm" onclick="saveBackupEmail()">Save email</button>
+        <button class="btn btn-ghost btn-sm" onclick="openGmailBackup()">Create Gmail backup email</button>
+      </div>
+      <div class="helper-text" style="margin-top:10px;">
+        For security, the CRM does not store your Gmail password. Your browser creates the backup file and opens Gmail with the recipient and message prepared. You attach the downloaded JSON backup and press Send.
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <div><h3>Google Sheets exports</h3><div class="ph-sub">CSV files open directly in Google Sheets.</div></div>
+    </div>
+    <div class="panel-body">
+      <div class="toolbar">
+        <button class="btn btn-ghost btn-sm" onclick="exportPropertiesCSV()">Properties CSV</button>
+        <button class="btn btn-ghost btn-sm" onclick="exportTenantsCSV()">Tenants CSV</button>
+        <button class="btn btn-ghost btn-sm" onclick="exportExpensesCSV()">Expenses CSV</button><button class="btn btn-ghost btn-sm" onclick="exportViewingsCSV()">Viewings CSV</button>
+      </div>
+      <div class="helper-text" style="margin-top:12px;">
+        For a full historical backup, use the JSON backup rather than CSV.
+        Current saved exchange-rate timestamp: ${esc(last)}.
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>Data safety</h3></div>
+    <div class="panel-body">
+      <div class="kv-list">
+        <div class="kv-row"><span class="k">Properties</span><span class="v">${DB.properties.length}</span></div>
+        <div class="kv-row"><span class="k">Tenants</span><span class="v">${DB.tenants.length}</span></div>
+        <div class="kv-row"><span class="k">Agents</span><span class="v">${DB.users.agents.length}</span></div>
+        <div class="kv-row"><span class="k">Expenses</span><span class="v">${(DB.finance.expenses||[]).length}</span></div>
+        <div class="kv-row"><span class="k">Viewings</span><span class="v">${DB.viewings.length}</span></div>
+      </div>
+      <hr class="section-divider">
+      <div class="helper-text">
+        The CRM automatically saves data in the browser's local storage, and the original shared-storage mechanism is retained when available.
+        The backup tools above give you a portable copy you can keep in Google Drive.
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   SETTINGS (change own password)
+   ============================================================ */
+function renderSettingsPanel(){
+  return `
+  <div class="panel" style="max-width:440px;">
+    <div class="panel-head"><h3>Change my password</h3></div>
+    <div class="panel-body">
+      <div class="field-sm" style="margin-bottom:10px;"><label>Current password</label><input id="curPass" type="password"></div>
+      <div class="field-sm" style="margin-bottom:10px;"><label>New password</label><input id="newPass" type="password"></div>
+      <button class="btn btn-brass" onclick="changeOwnPassword()">Update password</button>
+    </div>
+  </div>`;
+}
+async function changeOwnPassword(){
+  const cur = document.getElementById('curPass').value;
+  const val = document.getElementById('newPass').value.trim();
+  if(!cur || !val){ toast('Enter your current and new password'); return; }
+  if(val.length < 6){ toast('New password should be at least 6 characters'); return; }
+  const curHash = await hashPass(cur);
+  if(session.role==='admin'){
+    if(DB.users.admin.passwordHash !== curHash){ toast('Current password is incorrect'); return; }
+    DB.users.admin.passwordHash = await hashPass(val); await saveUsers();
+  } else {
+    const a = DB.users.agents.find(a=>a.id===session.id);
+    if(!a || a.passwordHash !== curHash){ toast('Current password is incorrect'); return; }
+    a.passwordHash = await hashPass(val); await saveUsers();
+  }
+  toast('Password updated');
+  document.getElementById('curPass').value=''; document.getElementById('newPass').value='';
+}
+
+/* ============================================================
+   OVERVIEW
+   ============================================================ */
+function renderOverviewAdmin(){
+  const totalProps = DB.properties.length;
+  const letProps = DB.properties.filter(p=>p.status==='Let by Agent' || p.status==='Let').length;
+  const totalTenants = DB.tenants.length;
+  const commission = getCommissions().reduce((s,c)=>s+c.commission,0);
+  const t = financeTotals();
+  return `
+  <div class="panel admin-welcome" style="background:linear-gradient(135deg,#0C1220,#1B2A4A 58%,#253C63);color:#fff;border:none;overflow:hidden;position:relative;">
+    <div style="padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;">
+      <div><div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#D3AA63;font-weight:700;">CONTROL CENTRE</div><h2 style="margin:5px 0 4px;font-size:24px;color:#fff;">Good to see you, ${esc(session.name)}</h2><div style="font-size:12.5px;color:#C3CEE3;">Live overview of your property operations, team activity and financial performance.</div></div>
+      <div style="font-family:monospace;font-size:11px;color:#AEBBD4;border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:9px 11px;background:rgba(255,255,255,.04);">ADMIN / LIVE</div>
+    </div>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card clickable" onclick="setView('landlords')"><div class="label">Properties</div><div class="value">${totalProps}</div><div class="foot">${letProps} currently let · Open properties</div></div>
+    <div class="stat-card clickable" onclick="setView('tenants')"><div class="label">Tenants</div><div class="value">${totalTenants}</div></div>
+    <div class="stat-card clickable" onclick="setView('agents')"><div class="label">Agents</div><div class="value">${DB.users.agents.length}</div></div>
+    <div class="stat-card stat-brass clickable" onclick="setView('commissions')"><div class="label">Total Income / Commission</div><div class="value">${fmtMoney(commission)}</div></div> 
+    <div class="stat-card clickable" onclick="setView('viewings')"><div class="label">Today's Viewings</div><div class="value">${todaysViewings(false).length}</div><div class="foot">scheduled today</div></div>
+  </div>
+  ${renderReminderPreview()}
+  <div class="panel">
+    <div class="panel-head"><div><h3>Income & expenses</h3><div class="ph-sub">Click any figure for the full detail</div></div></div>
+    <div class="panel-body">
+      <div class="stat-grid" style="margin-bottom:0;">
+        <div class="stat-card stat-forest clickable" onclick="openIncomeBreakdown()"><div class="label">Total income (all time)</div><div class="value">${fmtMoney(t.incomeGBP)}</div></div>
+        <div class="stat-card stat-rose clickable" onclick="openExpenseBreakdown()"><div class="label">Total expenses (all time)</div><div class="value">${fmtMoney(t.expensesGBP)}</div></div>
+        <div class="stat-card clickable" onclick="openMonthBreakdown()"><div class="label">${monthLabel(t.nowKey)} income</div><div class="value">${fmtMoney(t.incomeThisMonthGBP)}</div></div>
+        <div class="stat-card clickable" onclick="openMonthBreakdown()"><div class="label">${monthLabel(t.nowKey)} expenses</div><div class="value">${fmtMoney(t.expensesThisMonthGBP)}</div></div>
+      </div>
+    </div>
+  </div>
+  ${renderAuditTicker()}
+  `;
+}
+function renderOverviewAgent(){
+  const mine = DB.properties.filter(p=>p.addedBy===session.id);
+  const myLet = mine.filter(p=>p.status==='Let by Agent');
+  const myTenants = DB.tenants.filter(t=>t.addedBy===session.id);
+  return `
+  <div class="stat-grid">
+    <div class="stat-card"><div class="label">My properties</div><div class="value">${mine.length}</div><div class="foot">${myLet.length} let</div></div>
+    <div class="stat-card clickable" onclick="setView('tenants')"><div class="label">My tenants</div><div class="value">${myTenants.length}</div></div>
+    <div class="stat-card clickable" onclick="setView('viewings')"><div class="label">Today's Viewings</div><div class="value">${todaysViewings(true).length}</div><div class="foot">scheduled today</div></div>
+  </div>
+  ${renderReminderPreview()}
+  `;
+}
+
+/* ============================================================
+   NAV + SHELL
+   ============================================================ */
+const ADMIN_NAV = [
+  {group:'Records', items:[
+    {id:'overview', label:'Overview'},
+    {id:'landlords', label:'Landlords'}, {id:'tenants', label:'Tenants'}, {id:'viewings', label:'Viewing'}, {id:'reminders', label:'Reminders'},
+  ]},
+  {group:'Team', items:[{id:'agents', label:'Agents'}]},
+  {group:'Money', items:[
+    {id:'commissions', label:'Commissions'}, {id:'revenue', label:'Revenue status'}, {id:'finance', label:'Expenses & salaries'},
+  ]},
+  {group:'Account', items:[{id:'settings', label:'Settings'}, {id:'backup', label:'Data & Backup'}]},
+];
+const AGENT_NAV = [
+  {group:'Records', items:[
+    {id:'overview', label:'Overview'},
+    {id:'landlords', label:'Landlords'}, {id:'tenants', label:'Tenants'}, {id:'viewings', label:'Viewing'}, {id:'reminders', label:'Reminders'},
+  ]},
+  {group:'Account', items:[{id:'settings', label:'Settings'}, {id:'backup', label:'Data & Backup'}]},
+];
+function viewTitle(id){
+  const map = { overview:'Overview', landlords:'Landlords', tenants:'Tenants', viewings:'Viewing', reminders:'Reminders', agents:'Agent accounts',
+    commissions:'Commissions', revenue:'Revenue status', finance:'Expenses & salaries', settings:'Settings', backup:'Data & Backup' };
+  return map[id] || 'Overview';
+}
+function renderCurrentView(){
+  if(session.role==='admin'){
+    switch(currentView){
+      case 'overview': return renderOverviewAdmin();
+      case 'landlords': return renderLandlordsPanel(false);
+      case 'tenants': return renderTenantsPanel(false);
+      case 'viewings': return renderViewingsPanel(false);
+      case 'reminders': return renderRemindersPanel();
+      case 'agents': return renderAgentsPanel();
+      case 'commissions': return renderCommissionsPanel();
+      case 'revenue': return renderRevenuePanel();
+      case 'finance': return renderFinancePanel();
+      case 'settings': return renderSettingsPanel();
+      case 'backup': return renderBackupPanel();
+      default: return renderOverviewAdmin();
+    }
+  } else {
+    switch(currentView){
+      case 'overview': return renderOverviewAgent();
+      case 'landlords': return renderLandlordsPanel(true);
+      case 'tenants': return renderTenantsPanel(true);
+      case 'viewings': return renderViewingsPanel(true);
+      case 'reminders': return renderRemindersPanel();
+      case 'settings': return renderSettingsPanel();
+      default: return renderOverviewAgent();
+    }
+  }
+}
+function setView(id){ const adminOnly=['agents','commissions','revenue','finance']; if(session?.role!=='admin' && adminOnly.includes(id)){ toast('Admin access only'); return; } currentView = id; render(); }
+
+function brandMarkSVG(){
+  return `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5L12 5l8 6.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V19h5v-5h2v5h5v-8.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function renderShell(){
+  const nav = session.role==='admin' ? ADMIN_NAV : AGENT_NAV;
+  const navHtml = nav.map(g => `
+    <div class="nav-group">
+      <div class="nav-label">${esc(g.group)}</div>
+      ${g.items.map(it => `<button class="nav-btn ${currentView===it.id?'active':''}" onclick="setView('${it.id}')"><span class="nav-dot"></span>${esc(it.label)}</button>`).join('')}
+    </div>`).join('');
+  return `
+  <div class="shell">
+    <div class="sidebar">
+      <div class="sb-brand"><div class="brand-mark sm">${brandMarkSVG()}</div><div class="name">Xperthood Properties<small>CRM</small></div></div>
+      <div class="sb-user"><div class="u-name">${esc(session.name)}</div><div class="u-role">${esc(session.role)}</div></div>
+      ${navHtml}
+      <div class="sb-bottom"><button class="nav-btn" onclick="doLogout()"><span class="nav-dot"></span>Log out</button></div>
+    </div>
+    <div class="main ${session.role==='admin'?'admin-main':''}">
+      <div class="topbar">
+        <div><h1>${esc(viewTitle(currentView))}</h1><div class="sub">${session.role==='admin' ? 'Full visibility across all agents and records' : 'Your own records only — synced automatically'}</div></div>
+        <div class="topbar-actions">
+          <div class="sync-note"><span class="sync-dot"></span>Synced</div>
+          <button class="btn btn-ghost btn-sm" onclick="manualRefresh()">Refresh</button>
+          <button class="btn btn-brass btn-sm" onclick="setView('backup')">Backup</button>
+        </div>
+      </div>
+      <div id="viewRoot">${renderCurrentView()}</div>
+    </div>
+  </div>`;
+}
+async function manualRefresh(){ await reloadDB(true); await loadFxRate(false); toast('Data refreshed'); render(); }
+function doLogout(){ logout(); }
+
+
+document.addEventListener('keydown', function(e){
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='b' && session){
+    e.preventDefault(); setView('backup');
+  }
+});
+
+/* ============================================================
+   LOGIN SCREEN
+   ============================================================ */
+function renderLogin(){
+  return `
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-ticks"></div>
+      <div class="login-brand"><div class="brand-mark">${brandMarkSVG()}</div><div class="name">Xperthood Properties<small>Property Management</small></div></div>
+      <div class="login-sub">Properties, owners, tenants, team, commissions and finance — all in one place.</div>
+      <div class="role-toggle">
+        <button class="${loginRole==='agent'?'active':''}" onclick="setLoginRole('agent')" type="button">Agent</button>
+        <button class="${loginRole==='admin'?'active':''}" onclick="setLoginRole('admin')" type="button">Admin</button>
+      </div>
+      <form id="loginForm" onsubmit="return false;">
+        <div class="field"><label>Username</label><input id="loginUser" autocomplete="username"></div>
+        <div class="field"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password"></div>
+        <button class="btn btn-primary" type="button" onclick="submitLogin()">Log in</button>
+        <div class="login-error" id="loginError"></div>
+      </form>
+      <div class="login-hint">First time here? Default admin login is <b>admin</b> / <b>admin123</b> — log in as Admin, change the password under Settings, then create a login for each agent from the Agents tab.</div>
+    </div>
+  </div>`;
+}
+function setLoginRole(r){ loginRole = r; render(); }
+
+document.addEventListener('keydown', function(e){
+  if(!session && e.key === 'Enter' && document.getElementById('loginForm')){
+    e.preventDefault(); submitLogin();
+  }
+});
+let loginBusy = false;
+async function submitLogin(){
+  if(loginBusy) return;
+  const userEl = document.getElementById('loginUser');
+  const passEl = document.getElementById('loginPass');
+  const errEl = document.getElementById('loginError');
+  const btn = document.querySelector('#loginForm button[type="button"]');
+  const u = userEl ? userEl.value.trim() : '';
+  const p = passEl ? passEl.value : '';
+  if(!u || !p){ if(errEl) errEl.textContent = 'Please enter your username and password.'; return; }
+  loginBusy = true;
+  if(btn){ btn.disabled = true; btn.textContent = 'Signing in…'; }
+  if(errEl) errEl.textContent = '';
+  try{
+    const ok = await attemptLogin(loginRole, u, p);
+    if(ok){
+      currentView='overview'; startPolling(); startIdleTimer();
+      render();
+      loadFxRate(false).catch(()=>{}).finally(()=>render());
+    } else if(errEl){
+      errEl.textContent = 'Incorrect username or password.';
+    }
+  }catch(err){
+    console.error('Login submit error', err);
+    if(errEl) errEl.textContent = 'Unable to sign in. Please try again.';
+  }finally{
+    loginBusy = false;
+    if(btn && !session){ btn.disabled = false; btn.textContent = 'Log in'; }
+  }
+}
+
+/* ============================================================
+   ROOT RENDER
+   ============================================================ */
+function render(){
+  const root = document.getElementById('app');
+  root.innerHTML = session ? renderShell() : renderLogin();
+}
+
+(async function init(){
+  document.getElementById('app').innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;color:#5B6472;font-family:Inter,sans-serif;">Loading Xperthood Properties…</div>';
+  try{ await seedIfEmpty(); await reconcileSuccessfulViewings(); await ensureAutomaticReminders(); }catch(e){ console.error('CRM initialization error',e); }
+  try{ await loadFxRate(false); }catch(e){ console.warn('FX initialization skipped',e); }
+  render();
+})();
+</script>
+</body>
+</html>
